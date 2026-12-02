@@ -16,8 +16,8 @@
   </div>
   <div class="row g-3">
     {% for c in charts %}
-    <div class="col-lg-6"><div class="card card-body shadow-sm text-center">
-      <img class="img-fluid" loading="lazy" src="{{ url_for('admin.chart', name=c) }}" alt="{{ c }}"></div></div>
+    <div class="col-lg-6"><div class="card shadow-sm p-2 bg-white h-100">
+      <img class="img-fluid rounded" loading="lazy" src="{{ url_for('admin.chart', name=c) }}" alt="{{ c }}"></div></div>
     {% endfor %}
   </div>
   <p class="small text-muted mt-2">Biểu đồ vẽ bằng Matplotlib phía máy chủ (backend Agg) và trả về dạng PNG.</p>
