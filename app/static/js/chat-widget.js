@@ -27,7 +27,8 @@
     mode.textContent = p === 'demo' ? 'Chế độ demo' : 'Trả lời bằng AI · bấm vào tin để xem';
   }
   function open(state) {
-    panel.hidden = !state; root.classList.toggle('is-open', state); fab.setAttribute('aria-expanded', state);
+    panel.hidden = !state;
+    if (state) orient(); root.classList.toggle('is-open', state); fab.setAttribute('aria-expanded', state);
     try { sessionStorage.setItem('cw-open', state ? '1' : ''); } catch (e) {}
     if (state && !loaded) {
       loaded = true;
@@ -61,7 +62,74 @@
         body.scrollTop = mine.offsetTop - body.offsetTop - 8;      // đầu câu hỏi vừa gửi nằm ở trên cùng
       });
   }
-  fab.addEventListener('click', function () { open(panel.hidden); });
+  // ---- Kéo thả nút chat (chuột + cảm ứng). Di chuyển > 6px mới tính là kéo, nên bấm nhẹ vẫn mở chat.
+  var POS_KEY = 'cw-pos', M = 10, drag = null, justDragged = false;
+  function clampPos(r, b) {
+    var w = fab.offsetWidth || 60, h = fab.offsetHeight || 60;
+    return { r: Math.min(Math.max(r, M), window.innerWidth - w - M),
+             b: Math.min(Math.max(b, M), window.innerHeight - h - M) };
+  }
+  function place(r, b) {
+    var p = clampPos(r, b);
+    root.style.right = p.r + 'px'; root.style.bottom = p.b + 'px';
+    return p;
+  }
+  function orient() {       // mở khung chat về phía còn nhiều chỗ: trái/phải, trên/dưới
+    var rc = fab.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    var above = rc.top - 20, below = vh - rc.bottom - 20, down = below > above;
+    root.classList.toggle('open-left', rc.left + rc.width / 2 < vw / 2);
+    root.classList.toggle('open-down', down);
+    panel.style.height = window.innerWidth > 576 ? Math.max(300, Math.min(600, (down ? below : above) - 14)) + 'px' : '';
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+    if (saved) place(saved.r, saved.b);
+  } catch (e) {}
+  fab.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    var rc = root.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, r: window.innerWidth - rc.right, b: window.innerHeight - rc.bottom, moved: false };
+    root.classList.remove('snap');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; root.classList.add('is-dragging'); try { fab.setPointerCapture(e.pointerId); } catch (x) {} }
+    e.preventDefault();
+    place(drag.r - dx, drag.b - dy);
+    if (!panel.hidden) orient();
+  }, { passive: false });
+  function endDrag() {
+    if (!drag) return;
+    if (drag.moved) {
+      justDragged = true; setTimeout(function () { justDragged = false; }, 60);
+      root.classList.remove('is-dragging');
+      // hít nhẹ về cạnh trái/phải gần nhất cho gọn
+      var rc = root.getBoundingClientRect(), toLeft = rc.left + rc.width / 2 < window.innerWidth / 2;
+      root.classList.add('snap');
+      var p = place(toLeft ? window.innerWidth - rc.width - 22 : 22, window.innerHeight - rc.bottom);
+      try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch (x) {}
+      setTimeout(function () { root.classList.remove('snap'); if (!panel.hidden) orient(); }, 260);
+    }
+    drag = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', function () {
+    var rc = root.getBoundingClientRect();
+    place(window.innerWidth - rc.right, window.innerHeight - rc.bottom);
+    if (!panel.hidden) orient();
+  });
+  fab.addEventListener('dblclick', function () {           // nhấp đúp: về lại góc phải dưới
+    root.style.right = root.style.bottom = '';
+    try { localStorage.removeItem(POS_KEY); } catch (x) {}
+  });
+
+  fab.addEventListener('click', function (e) {
+    if (justDragged) { e.preventDefault(); return; }
+    open(panel.hidden);
+  });
   document.getElementById('cw-close').addEventListener('click', function () { open(false); });
   document.getElementById('cw-reset').addEventListener('click', function () {
     fetch(root.dataset.reset, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrf } });

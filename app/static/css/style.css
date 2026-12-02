@@ -363,6 +363,16 @@ a.cite:hover { background: var(--info); color: #fff; }
 }
 @media print { .cw { display: none !important; } }
 
+/* Nút chat kéo thả được: JS đặt right/bottom của .cw; khung chat tự mở về phía còn chỗ trống */
+.cw-fab { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.cw.is-dragging .cw-fab { cursor: grabbing; transform: scale(1.1); box-shadow: 0 16px 36px rgba(27, 42, 74, .45); transition: none; }
+.cw.is-dragging { transition: none; }
+.cw.snap { transition: right .25s ease, bottom .25s ease; }
+.cw.open-left .cw-panel { right: auto; left: 0; }
+.cw.open-down .cw-panel { bottom: auto; top: 74px; }
+/* chừa chỗ bên phải chân trang cho nút chat ở vị trí mặc định */
+@media (min-width: 768px) { .site-footer .footer-links { margin-right: 84px; } }
+
 /* Tin việc trong câu trả lời: cả thẻ bấm được, mở trang chi tiết tin */
 .chat-list li.job { padding: 0; background: none; }
 .chat-list li.job::before { display: none; }
