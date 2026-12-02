@@ -2,6 +2,8 @@
 import re
 import time
 
+from urllib.parse import urlsplit
+
 from flask import flash, jsonify, redirect, render_template, request, session, url_for
 from markupsafe import Markup, escape
 from flask_wtf import FlaskForm
@@ -104,12 +106,17 @@ def assistant():
     if request.args.get('reset'):
         session.pop('ai_history', None)
         return redirect(url_for('ai.assistant'))
+    # Nhớ trang người dùng đang xem trước khi mở toàn trang, để nút "Đóng" đưa về đúng chỗ
+    ref = urlsplit(request.referrer or '')
+    if request.method == 'GET' and ref.netloc == request.host and not ref.path.startswith(url_for('ai.assistant')):
+        session['ai_back'] = ref.path + (f'?{ref.query}' if ref.query else '')
     if form.validate_on_submit():
         result = ask(form.question.data)
         result['question'] = clean_input(form.question.data)
         form.question.data = ''          # ô nhập trống sau khi gửi, như ứng dụng chat
+    back = session.get('ai_back') or url_for('main.index')
     return render_template('ai/assistant.html', form=form, result=result, history=session.get('ai_history', []),
-                           provider=current_app.config['LLM_PROVIDER'])
+                           provider=current_app.config['LLM_PROVIDER'], back=back)
 
 
 @ai.route('/ask', methods=['POST'])

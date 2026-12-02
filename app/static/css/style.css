@@ -286,6 +286,9 @@ main > .hero:first-child { margin-top: -1rem; }   /* hero sát thanh điều hư
              border-image: var(--stripe) 1; }
 .chat-sub { color: var(--muted); }
 .chat-head .chat-sub { color: rgba(255,255,255,.75); }
+.chat-close { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: #fff;
+              background: rgba(255,255,255,.12); font-size: 1.05rem; transition: background .15s ease, transform .15s ease; }
+.chat-close:hover { background: var(--signal); color: #fff; transform: rotate(90deg); }
 .chat-avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
                width: 40px; height: 40px; border-radius: 12px; font-size: 18px; }
 .chat-avatar.bot { background: var(--shift); color: var(--ink); }

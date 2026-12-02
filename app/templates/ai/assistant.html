@@ -11,6 +11,7 @@
       </div>
       <span class="chat-mode {{ 'live' if provider != 'demo' else '' }}" title="Chế độ LLM">
         <i class="bi bi-circle-fill"></i> {{ 'Gemini/LLM' if provider == 'openai' else provider }}</span>
+      <a class="chat-close" href="{{ back }}" title="Đóng chế độ toàn trang" aria-label="Đóng"><i class="bi bi-x-lg"></i></a>
     </div>
 
     <div class="chat-body" id="chat-body">
