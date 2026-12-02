@@ -115,3 +115,15 @@ def test_saved_jobs_panel(client, people):
     client.get('/auth/logout')
     login(client, 'ntd@test.vn')
     assert 'id="saved-panel"' not in client.get('/').get_data(as_text=True)   # chỉ sinh viên mới có
+
+
+def test_saved_panel_lists_followed_companies(client, people):
+    login(client, 'sv@test.vn')
+    assert 'Chưa theo dõi công ty nào' in client.get('/').get_data(as_text=True)
+    cid = people['emp'].employer_profile.id
+    client.post(f'/companies/{cid}/follow', headers={'Referer': 'http://localhost/jobs'})
+    html = client.get('/').get_data(as_text=True)
+    assert 'Công ty đang theo dõi' in html and 'Công ty ABC' in html and 'Chưa theo dõi công ty nào' not in html
+    r = client.post(f'/companies/{cid}/follow', headers={'Referer': 'http://localhost/jobs'})   # bỏ theo dõi từ bảng trượt
+    assert r.status_code == 302 and r.headers['Location'].endswith('/jobs')
+    assert 'Chưa theo dõi công ty nào' in client.get('/').get_data(as_text=True)

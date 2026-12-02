@@ -8,7 +8,8 @@ from .forms import CVUploadForm, JobAlertForm, ProfileForm, ReviewForm
 from .. import db
 from ..decorators import student_required
 from ..main.routes import open_jobs_query
-from ..models import Application, JobAlert, JobPost, Review, StudentProfile, User, saved_jobs
+from ..models import (Application, EmployerProfile, JobAlert, JobPost, Review, StudentProfile, User,
+                      company_follows, saved_jobs)
 from ..services import recommender
 from ..services.cv_files import CVError, remove_cv, save_cv
 from ..services.workflow import WorkflowError, add_review, pending_reviews, withdraw as withdraw_app
@@ -17,13 +18,17 @@ from ..utils.text import join_skills, split_skills
 
 @student.app_context_processor
 def inject_saved_panel():
-    """Bảng trượt "Việc đã lưu" trên thanh điều hướng: hàm chỉ chạy khi template gọi (sinh viên đã đăng nhập)."""
+    """Bảng trượt "Việc đã lưu" + "Công ty đang theo dõi" trên thanh điều hướng: hàm chỉ chạy khi template gọi (sinh viên đã đăng nhập)."""
     def saved_panel(limit=6):
         base = sa.select(JobPost).join(saved_jobs, saved_jobs.c.job_id == JobPost.id) \
             .where(saved_jobs.c.user_id == current_user.id)
         total = db.session.scalar(sa.select(sa.func.count()).select_from(base.subquery()))
         jobs = db.session.scalars(base.order_by(saved_jobs.c.created_at.desc()).limit(limit)).all()
-        return {'total': total, 'jobs': jobs}
+        fbase = sa.select(EmployerProfile).join(company_follows, company_follows.c.company_id == EmployerProfile.id) \
+            .where(company_follows.c.user_id == current_user.id)
+        follow_total = db.session.scalar(sa.select(sa.func.count()).select_from(fbase.subquery()))
+        companies = db.session.scalars(fbase.order_by(company_follows.c.created_at.desc()).limit(limit)).all()
+        return {'total': total, 'jobs': jobs, 'follow_total': follow_total, 'companies': companies}
     return {'saved_panel': saved_panel}
 
 

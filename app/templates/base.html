@@ -174,6 +174,24 @@
         <a class="btn btn-ghost" href="{{ url_for('main.jobs') }}">Tìm việc làm <i class="bi bi-arrow-right"></i></a>
       </div>
     {% endfor %}
+
+    <div class="saved-section">
+      <h6>Công ty đang theo dõi{% if sp.follow_total %} <span class="text-muted fw-normal">({{ sp.follow_total }})</span>{% endif %}</h6>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('main.companies') }}">Xem công ty</a>
+    </div>
+    {% for c in sp.companies %}
+      <div class="saved-item saved-company">
+        <span class="saved-logo">{{ c.name[:1] }}</span>
+        <a class="saved-link" href="{{ url_for('main.company_detail', company_id=c.id) }}">
+          <b>{{ c.name }}</b>
+          <span class="saved-meta">{% if c.city %}<i class="bi bi-geo-alt"></i> {{ c.city }} · {% endif %}{{ c.follower_count() }} người theo dõi</span>
+        </a>
+        <form method="post" action="{{ url_for('main.toggle_follow', company_id=c.id) }}">{{ empty_form.csrf_token }}
+          <button class="saved-unsave" title="Bỏ theo dõi" aria-label="Bỏ theo dõi {{ c.name }}"><i class="bi bi-bell-slash"></i></button></form>
+      </div>
+    {% else %}
+      <p class="saved-hint">Chưa theo dõi công ty nào. Bấm "Theo dõi" ở trang công ty để nhận thông báo khi họ đăng tin mới.</p>
+    {% endfor %}
   </div>
 </div>
 {% endif %}

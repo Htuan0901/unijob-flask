@@ -219,7 +219,7 @@ def toggle_follow(company_id):
             current_user.followed_companies.add(company)
             flash(f'Đang theo dõi {company.name}. Bạn sẽ được báo khi có tin mới.', 'success')
         db.session.commit()
-    return redirect(url_for('main.company_detail', company_id=company.id))
+    return redirect(request.referrer or url_for('main.company_detail', company_id=company.id))
 
 
 @main.route('/students/<int:user_id>')

@@ -449,6 +449,13 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .saved-empty { text-align: center; padding: 3rem 1rem; }
 .saved-empty > i { font-size: 3.5rem; color: var(--line-2); display: block; margin-bottom: .5rem; }
 .saved-empty p { font-weight: 700; font-size: 1.1rem; margin-bottom: .25rem; }
+.saved-section { display: flex; align-items: center; justify-content: space-between; margin: 1.4rem 0 .65rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.saved-section h6 { margin: 0; font-weight: 700; }
+.saved-company { border-left-color: var(--signal); align-items: center; }
+.saved-logo { flex: 0 0 38px; height: 38px; border-radius: 10px; background: var(--info-soft); color: var(--info); font-weight: 800;
+  display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+.saved-company .saved-unsave { color: var(--muted); } .saved-company .saved-unsave:hover { color: var(--signal); }
+.saved-hint { font-size: .9rem; color: var(--muted); margin: 0; }
 
 /* Nút người dùng dạng viên thuốc có viền + ảnh đại diện tròn (chữ cái đầu) */
 .brand-bar .user-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .9rem .3rem .3rem !important;
