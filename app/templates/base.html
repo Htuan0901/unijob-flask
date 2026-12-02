@@ -212,6 +212,7 @@
 </footer>
 {% if request.endpoint != 'ai.assistant' %}{% include 'ai/_widget.html' %}{% endif %}
 {{ bootstrap.load_js() }}
+<script src="{{ url_for('static', filename='js/nav-hover.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
