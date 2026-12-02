@@ -24,48 +24,119 @@
     <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> UniJob</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.jobs') }}">Việc làm</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.companies') }}">Công ty</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.salary') }}">Tra cứu lương</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('main.news_page') }}">Cẩm nang</a></li>
+      <ul class="navbar-nav me-auto main-nav">
+        <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint in ('main.jobs', 'main.job_detail') }}" href="{{ url_for('main.jobs') }}"><i class="bi bi-briefcase"></i> Việc làm</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint in ('main.companies', 'main.company_detail') }}" href="{{ url_for('main.companies') }}"><i class="bi bi-buildings"></i> Công ty</a></li>
+        {% if not current_user.is_authenticated or not current_user.is_employer %}
+        {# Tạo CV: banner + các nhóm mẫu (menu thả xuống lớn) #}
+        <li class="nav-item dropdown mega">
+          <a class="nav-link dropdown-toggle {{ 'active' if request.blueprint == 'resume' }}" href="{{ url_for('resume.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-file-earmark-person"></i> Tạo CV</a>
+          <div class="dropdown-menu mega-menu cv-mega">
+            <div class="cv-mega-banner">
+              <div>
+                <h5>Tạo CV</h5>
+                <p>Mẫu CV miễn phí của UniJob: chọn mẫu, điền thông tin, tải về PDF.</p>
+                <a class="btn btn-accent rounded-pill px-3" href="{{ url_for('resume.index') }}">Xem tất cả mẫu CV <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+              {% include 'resume/_mini_sheets.html' %}
+            </div>
+            <div class="mega-grid">
+              {% for key, t in nav_cv_templates.items() %}
+              <a class="mega-item" href="{{ url_for('resume.create', mau=key) }}">
+                <span class="ic"><i class="bi {{ t.icon }}"></i></span>
+                <span><b>Mẫu CV {{ t.name }}</b><small>{{ t.desc }}</small></span><i class="bi bi-arrow-up-right"></i></a>
+              {% endfor %}
+              <a class="mega-item" href="{{ url_for('resume.index') }}#cv-cua-toi">
+                <span class="ic"><i class="bi bi-folder2-open"></i></span>
+                <span><b>CV của tôi</b><small>Xem lại, sửa, tải PDF và chọn CV dùng để ứng tuyển.</small></span><i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </div>
+        </li>
+        {% endif %}
+        <li class="nav-item dropdown mega">
+          <a class="nav-link dropdown-toggle {{ 'active' if request.blueprint == 'tools' or request.endpoint in ('main.salary', 'main.currency') }}" href="{{ url_for('tools.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-calculator"></i> Công cụ</a>
+          <div class="dropdown-menu mega-menu">
+            <a class="mega-head" href="{{ url_for('tools.index') }}"><span class="ic"><i class="bi bi-calculator"></i></span>Công cụ</a>
+            <div class="mega-grid">
+              {% for t in nav_tools %}
+              <a class="mega-item" href="{{ url_for(t.endpoint) }}">
+                <span class="ic tone-{{ t.tone }}"><i class="bi {{ t.icon }}"></i></span>
+                <span><b>{{ t.name }}</b><small>{{ t.desc }}</small></span><i class="bi bi-arrow-up-right"></i></a>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="nav-item dropdown mega">
+          <a class="nav-link dropdown-toggle {{ 'active' if request.blueprint == 'handbook' or request.endpoint == 'main.news_page' }}" href="{{ url_for('handbook.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-book"></i> Cẩm nang</a>
+          <div class="dropdown-menu mega-menu mega-wide">
+            <div class="mega-head"><a href="{{ url_for('handbook.index') }}"><span class="ic"><i class="bi bi-book"></i></span>Cẩm nang</a>
+              <span class="mega-sub">Bài viết mới nhất</span></div>
+            <div class="mega-cols">
+              {% for key, g, items in nav_handbook %}
+              <div>
+                <a class="mega-col-title" href="{{ url_for('handbook.index', nhom=key) }}"><i class="bi {{ g.icon }}"></i> {{ g.name }} <i class="bi bi-arrow-up-right ms-auto"></i></a>
+                {% for a in items %}
+                <a class="mega-post" href="{{ url_for('handbook.article', slug=a.slug) }}">
+                  <span class="article-thumb sm tone-{{ g.tone }}"><i class="bi {{ a.icon }}"></i></span><span>{{ a.title }}</span></a>
+                {% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
       </ul>
       <ul class="navbar-nav">
       {% if current_user.is_authenticated %}
         {% if current_user.is_employer %}
-          <li class="nav-item"><a class="btn btn-warning btn-sm mt-1 me-2" href="{{ url_for('employer.new_job') }}"><i class="bi bi-plus-lg"></i> Đăng tin</a></li>
+          <li class="nav-item d-flex align-items-center"><a class="btn btn-warning nav-cta rounded-pill me-2" href="{{ url_for('employer.new_job') }}"><i class="bi bi-plus-lg"></i> Đăng tin</a></li>
         {% endif %}
         <li class="nav-item">
           <a class="nav-link position-relative" href="{{ url_for('main.notifications') }}" title="Thông báo"><i class="bi bi-bell"></i>
             {% if unread_count %}<span class="badge rounded-pill bg-danger">{{ unread_count }}</span>{% endif %}</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> {{ current_user.full_name }}</a>
-          <ul class="dropdown-menu dropdown-menu-end">
-            {% if current_user.is_student %}
-              <li><a class="dropdown-item" href="{{ url_for('student.dashboard') }}">Bảng điều khiển</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('student.profile') }}">Hồ sơ của tôi</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('student.saved') }}">Việc đã lưu</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('student.alerts') }}">Thông báo việc làm</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('student.cv') }}">CV của tôi</a></li>
-            {% elif current_user.is_employer %}
-              <li><a class="dropdown-item" href="{{ url_for('employer.dashboard') }}">Tin tuyển dụng của tôi</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('employer.candidates') }}">Tìm ứng viên</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('employer.company') }}">Thông tin công ty</a></li>
-            {% elif current_user.is_admin %}
-              <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">Thống kê</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('admin.users') }}">Người dùng</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('admin.jobs') }}">Tin tuyển dụng</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('admin.outbox') }}">Hộp thư đi (email)</a></li>
-            {% endif %}
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}">Đổi mật khẩu</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Đăng xuất</a></li>
-          </ul>
+          {% set _w = current_user.full_name.split() %}
+          <a class="nav-link dropdown-toggle user-pill" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="user-avatar" aria-hidden="true">{{ ((_w[-1][0] if _w else 'U') ~ (_w[0][0] if _w|length > 1 else ''))|upper }}</span>
+            <span class="user-name">{{ current_user.full_name }}</span></a>
+          {% if current_user.is_student %}
+            {% set _home = ('student.dashboard', 'Bảng điều khiển') %}
+            {% set _items = [('student.profile', 'bi-person-vcard', 'Hồ sơ của tôi'), ('student.cv', 'bi-file-earmark-person', 'CV của tôi'),
+                             ('resume.index', 'bi-magic', 'Tạo CV từ mẫu'), ('student.alerts', 'bi-megaphone', 'Thông báo việc làm'),
+                             ('student.dashboard', 'bi-send', 'Việc đã ứng tuyển'), ('student.saved', 'bi-heart', 'Việc đã lưu')] %}
+          {% elif current_user.is_employer %}
+            {% set _home = ('employer.dashboard', 'Trang nhà tuyển dụng') %}
+            {% set _items = [('employer.dashboard', 'bi-briefcase', 'Tin tuyển dụng của tôi'), ('employer.new_job', 'bi-plus-circle', 'Đăng tin mới'),
+                             ('employer.candidates', 'bi-people', 'Tìm ứng viên'), ('employer.company', 'bi-building', 'Thông tin công ty')] %}
+          {% else %}
+            {% set _home = ('admin.dashboard', 'Trang quản trị') %}
+            {% set _items = [('admin.dashboard', 'bi-bar-chart', 'Thống kê'), ('admin.users', 'bi-people', 'Người dùng'),
+                             ('admin.jobs', 'bi-briefcase', 'Tin tuyển dụng'), ('admin.outbox', 'bi-envelope', 'Hộp thư đi (email)')] %}
+          {% endif %}
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <div class="user-menu-head">
+              <span class="user-avatar lg" aria-hidden="true">{{ ((_w[-1][0] if _w else 'U') ~ (_w[0][0] if _w|length > 1 else ''))|upper }}</span>
+              <div class="min-w-0">
+                <b>{{ current_user.full_name }}</b>
+                <small>{{ current_user.email }}</small>
+                <a href="{{ url_for(_home[0]) }}">{{ _home[1] }} <i class="bi bi-chevron-right"></i></a>
+              </div>
+            </div>
+            <div class="user-menu-list">
+              {% for ep, icon, label in _items %}
+                <a class="dropdown-item" href="{{ url_for(ep) }}"><span class="ic"><i class="bi {{ icon }}"></i></span>{{ label }}</a>
+              {% endfor %}
+            </div>
+            <div class="user-menu-list">
+              <a class="dropdown-item" href="{{ url_for('main.notifications') }}"><span class="ic"><i class="bi bi-bell"></i></span>Thông báo{% if unread_count %} <span class="badge rounded-pill bg-danger ms-auto">{{ unread_count }}</span>{% endif %}</a>
+              <a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><span class="ic"><i class="bi bi-gear"></i></span>Cài đặt và đổi mật khẩu</a>
+            </div>
+            <a class="user-menu-logout" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a>
+          </div>
         </li>
       {% else %}
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Đăng nhập</a></li>
-        <li class="nav-item"><a class="btn btn-accent btn-sm mt-1" href="{{ url_for('auth.register') }}">Đăng ký</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+        <li class="nav-item d-flex align-items-center"><a class="btn btn-accent nav-cta rounded-pill" href="{{ url_for('auth.register') }}">Đăng ký</a></li>
       {% endif %}
       </ul>
     </div>

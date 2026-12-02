@@ -11,6 +11,8 @@ Bootstrap-Flask==2.6.0
 python-dotenv==1.2.4
 numpy==2.5.5
 matplotlib==3.11.2
+# Tạo CV: xuất PDF thuần Python (font DejaVu lấy từ matplotlib, đủ dấu tiếng Việt)
+fpdf2==2.9.0
 pytest==9.2.0
 # Tùy chọn: MySQL (Chương 7) -> pip install PyMySQL, đặt DEV_DATABASE_URL=mysql+pymysql://user:pass@localhost/unijob
 # Triển khai: gunicorn + Postgres

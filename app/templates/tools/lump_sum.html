@@ -1,0 +1,35 @@
+{% extends 'tools/_layout.html' %}
+{% from 'tools/_fields.html' import money_field, plain_field %}
+{% block tool_form %}
+  {{ money_field(form.avg_salary) }}
+  <div class="row g-3 mb-1">
+    <div class="col-md-6"><fieldset class="period"><legend>Thời gian đóng trước năm 2014</legend>
+      <div class="row">{{ plain_field(form.years_before, 'col-6') }}{{ plain_field(form.months_before, 'col-6') }}</div></fieldset></div>
+    <div class="col-md-6"><fieldset class="period"><legend>Thời gian đóng từ năm 2014</legend>
+      <div class="row">{{ plain_field(form.years_after, 'col-6') }}{{ plain_field(form.months_after, 'col-6') }}</div></fieldset></div>
+  </div>
+{% endblock %}
+{% block tool_result %}
+  <div class="big-num ok mb-3"><small>Ước tính BHXH một lần nhận được</small><b>{{ result.amount|money }} đ</b></div>
+  {% if result.short %}
+    <p class="mb-0">Tổng thời gian đóng {{ result.total_months }} tháng (dưới 1 năm): nhận 22% tổng tiền lương đã đóng,
+      tối đa 2 tháng lương bình quân.</p>
+  {% else %}
+  <table class="table table-sm calc-table mb-0">
+    <thead><tr><th>Giai đoạn</th><th>Số năm tính hưởng</th><th>Hệ số</th><th class="text-end">Số tiền</th></tr></thead>
+    {% for r in result.rows %}
+      <tr><td>{{ r.label }}</td><td>{{ r.years|string|replace('.0', '')|replace('.', ',') }}</td><td>{{ r.factor|string|replace('.', ',') }} × {{ result.avg_salary|money }}</td><td class="text-end">{{ r.amount|money }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td colspan="3">Tổng cộng ({{ result.total_months }} tháng đóng)</td><td class="text-end">{{ result.amount|money }}</td></tr>
+  </table>
+  {% endif %}
+{% endblock %}
+{% block tool_notes %}
+  <ul class="ps-3 mb-0">
+    <li>Mỗi năm đóng trước 2014 được 1,5 tháng lương bình quân; mỗi năm từ 2014 được 2 tháng.</li>
+    <li>Tháng lẻ: 1 đến 6 tháng tính nửa năm, 7 đến 11 tháng tính một năm. Tháng lẻ trước 2014 được cộng sang giai đoạn từ 2014.</li>
+    <li>Đóng dưới 1 năm: 22% tổng tiền lương đã đóng, tối đa 2 tháng lương bình quân.</li>
+    <li>Chưa nhân hệ số trượt giá của từng năm, nên số thực nhận thường cao hơn một chút.</li>
+    <li>Theo Luật BHXH 2024, người bắt đầu đóng từ 01/7/2025 chỉ được rút một lần trong một số trường hợp đặc biệt.</li>
+  </ul>
+{% endblock %}

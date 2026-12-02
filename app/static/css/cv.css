@@ -1,0 +1,82 @@
+/* Trang CV khổ A4 của chức năng "Tạo CV" (xem trước, ảnh thu nhỏ mẫu, bản in).
+   --accent: màu chủ đạo sinh viên chọn (xanh mực / xanh dương / xanh lá / đỏ của UniJob). */
+:root { --ink: #1b2a4a; --muted: #5b6780; --line: #dfe4ee; --info: #2f5fd0; --info-soft: #e8eefc; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+.cv-body { background: #e9edf4; font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; color: var(--ink);
+           padding: 24px 12px 48px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cv-body.cv-embed { padding: 0; background: #fff; }
+
+.cv-paper { --accent: #1b2a4a; --accent-soft: color-mix(in srgb, var(--accent) 9%, #fff);
+            --accent-mid: color-mix(in srgb, var(--accent) 30%, #fff);
+            width: 794px; min-height: 1123px; margin: 0 auto; background: #fff; font-size: 13px; line-height: 1.5;
+            box-shadow: 0 10px 40px rgba(27, 42, 74, .15); overflow: hidden; }
+.cv-embed .cv-paper { box-shadow: none; margin: 0; }
+.cv-paper h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.cv-paper h3 { margin: 0 0 8px; padding-bottom: 4px; font-size: 13.5px; font-weight: 800; text-transform: uppercase;
+               letter-spacing: .04em; color: var(--accent); border-bottom: 2px solid var(--accent); }
+.cv-paper section { margin-bottom: 16px; }
+.cv-paper p { margin: 0; white-space: pre-line; }
+.cv-headline { font-size: 15px; font-weight: 500; margin-top: 4px; }
+.cv-entry { margin-bottom: 10px; position: relative; }
+.cv-entry-title { font-weight: 700; }
+.cv-entry-sub { color: var(--muted); font-size: 12px; }
+.cv-entry ul { margin: 3px 0 0; padding-left: 18px; }
+.cv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-tags span { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+                font-weight: 600; font-size: 12px; }
+.cv-contacts { list-style: none; margin: 0; padding: 0; }
+.cv-contacts li { display: flex; gap: 8px; align-items: baseline; margin-bottom: 5px; word-break: break-word; }
+.cv-contacts i { color: var(--accent); }
+.cv-cert { margin-bottom: 6px; } .cv-cert b, .cv-cert small { display: block; } .cv-cert small { color: var(--muted); }
+
+/* --- Chuyên nghiệp: dải màu đầu trang + cột trái nền nhạt --- */
+.tpl-chuyen-nghiep .cv-band { background: var(--accent); color: #fff; padding: 34px 40px 28px; }
+.tpl-chuyen-nghiep .cv-band .cv-headline { color: rgba(255, 255, 255, .8); }
+.tpl-chuyen-nghiep .cv-cols { display: grid; grid-template-columns: 240px 1fr; min-height: 960px; }
+.tpl-chuyen-nghiep .cv-side { background: var(--accent-soft); padding: 22px 22px 22px 28px; }
+.tpl-chuyen-nghiep .cv-main { padding: 22px 36px 22px 28px; }
+
+/* --- Đơn giản: một cột, tiêu đề màu nhấn --- */
+.tpl-don-gian { padding: 48px 56px; }
+.tpl-don-gian .cv-head { margin-bottom: 20px; }
+.tpl-don-gian h1 { color: var(--accent); }
+.tpl-don-gian h3 { border-bottom-width: 1px; border-color: var(--line); }
+.tpl-don-gian .cv-contact-line { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+.tpl-don-gian .cv-contact-line i { color: var(--accent); }
+
+/* --- Hiện đại: cột trái màu đậm + dòng thời gian --- */
+.tpl-hien-dai { display: grid; grid-template-columns: 260px 1fr; }
+.tpl-hien-dai .cv-side { background: var(--accent); color: #fff; padding: 36px 24px; text-align: left; }
+.tpl-hien-dai .cv-side h1 { font-size: 24px; text-align: center; }
+.tpl-hien-dai .cv-side .cv-headline { text-align: center; color: rgba(255, 255, 255, .78); font-size: 13.5px; margin-bottom: 18px; }
+.tpl-hien-dai .cv-avatar { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center;
+                           background: rgba(255, 255, 255, .18); border: 3px solid rgba(255, 255, 255, .5);
+                           font-size: 32px; font-weight: 800; letter-spacing: .02em; }
+.tpl-hien-dai .cv-side h3 { color: #fff; border-color: rgba(255, 255, 255, .45); border-bottom-width: 1px; }
+.tpl-hien-dai .cv-side .cv-contacts i { color: rgba(255, 255, 255, .75); }
+.tpl-hien-dai .cv-side .cv-tags span { background: rgba(255, 255, 255, .16); color: #fff; }
+.tpl-hien-dai .cv-side .cv-cert small { color: rgba(255, 255, 255, .7); }
+.tpl-hien-dai .cv-main { padding: 36px 36px 36px 32px; }
+.tpl-hien-dai .cv-main h3 { border-bottom-width: 0; padding-left: 12px; border-left: 4px solid var(--accent); padding-bottom: 0; }
+.cv-tl { padding-left: 20px; border-left: 2px solid var(--accent-mid); margin-left: 5px; padding-bottom: 4px; margin-bottom: 6px; }
+.cv-tl::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
+                 background: #fff; border: 3px solid var(--accent); }
+
+/* --- Thanh công cụ trang in --- */
+.cv-toolbar { max-width: 794px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cv-toolbar-title { flex: 1; font-weight: 700; text-align: center; min-width: 120px; }
+.cv-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; border: 0; cursor: pointer;
+          background: var(--info-soft); color: var(--info); font: 600 14px/1.4 inherit; font-family: inherit; text-decoration: none;
+          transition: all .18s ease; }
+.cv-btn:hover { background: var(--info); color: #fff; box-shadow: 0 4px 12px rgba(47, 95, 208, .25); }
+.cv-btn-primary { background: #d93a2f; color: #fff; }
+.cv-btn-primary:hover { background: #b92e25; box-shadow: 0 4px 12px rgba(217, 58, 47, .3); }
+
+@media (max-width: 820px) { .cv-body:not(.cv-embed) { overflow-x: auto; } }
+@page { size: A4; margin: 0; }
+@media print {
+  .cv-body { padding: 0; background: #fff; }
+  .cv-toolbar { display: none; }
+  .cv-paper { box-shadow: none; margin: 0; width: 210mm; min-height: 297mm; }
+}

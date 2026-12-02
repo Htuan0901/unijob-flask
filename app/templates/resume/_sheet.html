@@ -1,0 +1,61 @@
+{# Trang CV khổ A4 – một nguồn HTML cho cả xem trước, ảnh thu nhỏ ở thư viện mẫu và bản in.
+   d: dữ liệu từ services/cv_builder.view_model ; template: chuyen-nghiep | don-gian | hien-dai #}
+{% macro entries(items, timeline=false) %}
+  {% for it in items %}
+    <div class="cv-entry{% if timeline %} cv-tl{% endif %}">
+      <div class="cv-entry-title">{{ it.title }}</div>
+      {% if it.time or it.detail %}<div class="cv-entry-sub">{{ [it.time, it.detail]|select|join(' · ') }}</div>{% endif %}
+      {% if it.bullets %}<ul>{% for b in it.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  {% endfor %}
+{% endmacro %}
+
+{% macro main_sections(d, timeline=false) %}
+  {% if d.summary %}<section><h3>Mục tiêu nghề nghiệp</h3><p>{{ d.summary }}</p></section>{% endif %}
+  {% if d.education_items %}<section><h3>Học vấn</h3>{{ entries(d.education_items, timeline) }}</section>{% endif %}
+  {% if d.experience_items %}<section><h3>Kinh nghiệm làm việc</h3>{{ entries(d.experience_items, timeline) }}</section>{% endif %}
+  {% if d.activities_items %}<section><h3>Hoạt động</h3>{{ entries(d.activities_items, timeline) }}</section>{% endif %}
+{% endmacro %}
+
+{% macro side_sections(d) %}
+  {% if d.contacts %}<section><h3>Liên hệ</h3>
+    <ul class="cv-contacts">{% for icon, val in d.contacts %}<li><i class="bi {{ icon }}"></i><span>{{ val }}</span></li>{% endfor %}</ul></section>{% endif %}
+  {% if d.skill_items %}<section><h3>Kỹ năng</h3>
+    <div class="cv-tags">{% for s in d.skill_items %}<span>{{ s }}</span>{% endfor %}</div></section>{% endif %}
+  {% if d.certificates_items %}<section><h3>Chứng chỉ</h3>
+    {% for it in d.certificates_items %}<div class="cv-cert"><b>{{ it.title }}</b>{% if it.time or it.detail %}<small>{{ [it.time, it.detail]|select|join(' · ') }}</small>{% endif %}</div>{% endfor %}</section>{% endif %}
+  {% if d.hobby_items %}<section><h3>Sở thích</h3><p>{{ d.hobby_items|join(', ') }}</p></section>{% endif %}
+{% endmacro %}
+
+{% macro sheet(d, template, accent) %}
+<article class="cv-paper tpl-{{ template }}" style="--accent: {{ accent }}">
+{% if template == 'don-gian' %}
+  <header class="cv-head">
+    <h1>{{ d.full_name or 'Họ và tên' }}</h1>
+    {% if d.headline %}<div class="cv-headline">{{ d.headline }}</div>{% endif %}
+    {% if d.contacts %}<div class="cv-contact-line">{% for icon, val in d.contacts %}<span><i class="bi {{ icon }}"></i> {{ val }}</span>{% endfor %}</div>{% endif %}
+  </header>
+  {{ main_sections(d) }}
+  {% if d.skill_items %}<section><h3>Kỹ năng</h3><div class="cv-tags">{% for s in d.skill_items %}<span>{{ s }}</span>{% endfor %}</div></section>{% endif %}
+  {% if d.certificates_items %}<section><h3>Chứng chỉ</h3>{{ entries(d.certificates_items) }}</section>{% endif %}
+  {% if d.hobby_items %}<section><h3>Sở thích</h3><p>{{ d.hobby_items|join(', ') }}</p></section>{% endif %}
+{% elif template == 'hien-dai' %}
+  <aside class="cv-side">
+    <div class="cv-avatar">{{ d.initials }}</div>
+    <h1>{{ d.full_name or 'Họ và tên' }}</h1>
+    {% if d.headline %}<div class="cv-headline">{{ d.headline }}</div>{% endif %}
+    {{ side_sections(d) }}
+  </aside>
+  <div class="cv-main">{{ main_sections(d, timeline=true) }}</div>
+{% else %}
+  <header class="cv-band">
+    <h1>{{ d.full_name or 'Họ và tên' }}</h1>
+    {% if d.headline %}<div class="cv-headline">{{ d.headline }}</div>{% endif %}
+  </header>
+  <div class="cv-cols">
+    <aside class="cv-side">{{ side_sections(d) }}</aside>
+    <div class="cv-main">{{ main_sections(d) }}</div>
+  </div>
+{% endif %}
+</article>
+{% endmacro %}

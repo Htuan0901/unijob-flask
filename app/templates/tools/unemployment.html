@@ -1,0 +1,35 @@
+{% extends 'tools/_layout.html' %}
+{% from 'tools/_fields.html' import money_field, plain_field %}
+{% block tool_form %}
+  {{ money_field(form.avg_salary) }}
+  <div class="row">
+    {{ plain_field(form.months, 'col-sm-5') }}
+    {{ plain_field(form.region, 'col-sm-7') }}
+  </div>
+{% endblock %}
+{% block tool_result %}
+  {% if not result.eligible %}
+    <div class="alert alert-warning mb-0"><b>Chưa đủ điều kiện.</b> Cần đóng BHTN từ đủ 12 tháng trở lên (trong 24 tháng trước khi nghỉ việc),
+      bạn mới đóng {{ result.months_paid }} tháng. Thời gian này được bảo lưu cho lần sau.</div>
+  {% else %}
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4"><div class="big-num ok"><small>Mỗi tháng nhận</small><b>{{ result.monthly|money }} đ</b></div></div>
+    <div class="col-sm-4"><div class="big-num"><small>Số tháng hưởng</small><b>{{ result.months }} tháng</b></div></div>
+    <div class="col-sm-4"><div class="big-num"><small>Tổng cộng</small><b>{{ result.total|money }} đ</b></div></div>
+  </div>
+  <table class="table table-sm calc-table mb-0">
+    <tr><td>60% bình quân lương 6 tháng</td><td class="text-end">{{ (form.avg_salary.data * 0.6)|round|int|money }}</td></tr>
+    <tr class="text-muted"><td>Mức tối đa (5 lần lương tối thiểu vùng)</td><td class="text-end">{{ result.cap|money }}</td></tr>
+    <tr class="total"><td>Mức hưởng hằng tháng{% if result.capped %} (đã áp mức tối đa){% endif %}</td><td class="text-end">{{ result.monthly|money }}</td></tr>
+    <tr><td>Số tháng đã đóng / được bảo lưu</td><td class="text-end">{{ result.months_paid }} / {{ result.reserved }}</td></tr>
+  </table>
+  {% endif %}
+{% endblock %}
+{% block tool_notes %}
+  <ul class="ps-3 mb-0">
+    <li>Mức hưởng = 60% bình quân tiền lương đóng BHTN của 6 tháng liền kề trước khi nghỉ.</li>
+    <li>Tối đa 5 lần lương tối thiểu vùng nơi làm việc.</li>
+    <li>Đóng đủ 12 đến 36 tháng được hưởng 3 tháng; sau đó cứ đủ thêm 12 tháng được thêm 1 tháng, tối đa 12 tháng.</li>
+    <li>Số tháng lẻ chưa dùng được bảo lưu cho lần hưởng sau.</li>
+  </ul>
+{% endblock %}

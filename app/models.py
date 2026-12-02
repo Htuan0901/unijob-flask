@@ -73,6 +73,8 @@ class User(UserMixin, db.Model):
     job_alerts: so.WriteOnlyMapped['JobAlert'] = so.relationship(
         back_populates='user', cascade='all, delete-orphan', passive_deletes=True)
     saved: so.WriteOnlyMapped['JobPost'] = so.relationship(secondary=saved_jobs)
+    cv_documents: so.WriteOnlyMapped['CVDocument'] = so.relationship(
+        back_populates='user', cascade='all, delete-orphan', passive_deletes=True)
     followed_companies: so.WriteOnlyMapped['EmployerProfile'] = so.relationship(
         secondary=company_follows, back_populates='followers')
 
@@ -221,6 +223,25 @@ class StudentProfile(db.Model):
     @property
     def skill_list(self):
         return [s.strip() for s in (self.skills or '').split(';') if s.strip()]
+
+
+class CVDocument(db.Model):
+    """CV sinh viên tự tạo từ mẫu (chức năng "Tạo CV").
+
+    Nội dung CV (họ tên, học vấn, kinh nghiệm...) lưu chung trong một cột JSON để thêm/bớt mục
+    không phải đổi bảng; mẫu (template) và màu nhấn quyết định cách trình bày.
+    """
+    __tablename__ = 'cv_documents'
+    id: so.Mapped[int] = so.mapped_column(primary_key=True)
+    user_id: so.Mapped[int] = so.mapped_column(sa.ForeignKey('users.id', ondelete='CASCADE'), index=True)
+    title: so.Mapped[str] = so.mapped_column(sa.String(120))
+    template: so.Mapped[str] = so.mapped_column(sa.String(20), default='chuyen-nghiep')
+    color: so.Mapped[str] = so.mapped_column(sa.String(20), default='ink')
+    data: so.Mapped[dict] = so.mapped_column(sa.JSON, default=dict)
+    created_at: so.Mapped[datetime] = so.mapped_column(default=utcnow)
+    updated_at: so.Mapped[datetime] = so.mapped_column(default=utcnow, onupdate=utcnow)
+
+    user: so.Mapped[User] = so.relationship(back_populates='cv_documents')
 
 
 class EmployerProfile(db.Model):

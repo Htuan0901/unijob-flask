@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{# Bố cục chung của các công cụ: banner nhỏ, cột trái form + kết quả, cột phải giả định + công cụ khác #}
+{% block title %}{{ me.name }}{% endblock %}
+{% block content %}
+<section class="hero tool-hero">
+  <div class="container">
+    <nav class="small mb-2"><a href="{{ url_for('tools.index') }}">Công cụ</a> <i class="bi bi-chevron-right"></i> {{ me.name }}</nav>
+    <div class="d-flex align-items-center gap-3">
+      <span class="tool-ic tone-{{ me.tone }} lg"><i class="bi {{ me.icon }}"></i></span>
+      <div><h1 class="h2 mb-1">{{ me.name }}</h1><p class="lead mb-0">{{ me.desc }}</p></div>
+    </div>
+  </div>
+</section>
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card card-body shadow-sm tool-card">
+        <form method="get" novalidate>
+          {% block tool_form %}{% endblock %}
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-accent btn-lg rounded-pill px-4"><i class="bi bi-calculator"></i> Tính ngay</button>
+            {% if request.args %}<a class="btn btn-ghost" href="{{ url_for(request.endpoint) }}"><i class="bi bi-arrow-counterclockwise"></i> Nhập lại</a>{% endif %}
+          </div>
+        </form>
+      </div>
+      {% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+      {% if result %}<div class="card card-body shadow-sm mt-3 tool-result" id="ket-qua">{% block tool_result %}{% endblock %}</div>{% endif %}
+    </div>
+    <div class="col-lg-4">
+      <div class="card card-body shadow-sm mb-3 tool-notes">
+        <h2 class="h6"><i class="bi bi-info-circle text-primary"></i> Cách tính và giả định</h2>
+        <div class="small">{% block tool_notes %}{% endblock %}</div>
+        <p class="small text-muted mb-0 mt-2">Kết quả chỉ để tham khảo, số chính thức do cơ quan thuế, BHXH xác định.</p>
+      </div>
+      <div class="card card-body shadow-sm">
+        <h2 class="h6 mb-2">Công cụ khác</h2>
+        {% for t in tools_list if t.endpoint != request.endpoint %}
+          <a class="tool-link" href="{{ url_for(t.endpoint) }}"><span class="tool-ic tone-{{ t.tone }}"><i class="bi {{ t.icon }}"></i></span>{{ t.name }}<i class="bi bi-arrow-up-right ms-auto"></i></a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

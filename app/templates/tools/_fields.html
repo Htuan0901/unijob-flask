@@ -1,0 +1,22 @@
+{% macro money_field(f, suffix='đ') %}
+  <div class="mb-3">
+    {{ f.label(class_='form-label') }}
+    <div class="input-group">
+      {{ f(class_='form-control form-control-lg' + (' is-invalid' if f.errors else '')) }}
+      <span class="input-group-text">{{ suffix }}</span>
+      {% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+    </div>
+  </div>
+{% endmacro %}
+{% macro plain_field(f, class_='') %}
+  <div class="mb-3 {{ class_ }}">
+    {{ f.label(class_='form-label') }}
+    {{ f(class_=('form-select' if f.type == 'SelectField' else 'form-control') + (' is-invalid' if f.errors else '')) }}
+    {% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+  </div>
+{% endmacro %}
+{% macro segmented(f) %}
+  <div class="seg mb-3" role="radiogroup" aria-label="{{ f.label.text }}">
+    {% for sub in f %}<label>{{ sub() }}<span>{{ sub.label.text }}</span></label>{% endfor %}
+  </div>
+{% endmacro %}

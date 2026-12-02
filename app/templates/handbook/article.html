@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<div class="container my-4" style="max-width: 1040px">
+  <nav class="small mb-3"><a href="{{ url_for('handbook.index') }}">Cẩm nang</a> <i class="bi bi-chevron-right"></i>
+    <a href="{{ url_for('handbook.index', nhom=a.group) }}">{{ g.name }}</a></nav>
+  <div class="row g-4">
+    <article class="col-lg-8">
+      <div class="card card-body shadow-sm p-4 article-content">
+        <span class="article-thumb wide tone-{{ g.tone }} mb-3"><i class="bi {{ a.icon }}"></i></span>
+        <h1 class="h3">{{ a.title }}</h1>
+        <p class="small text-muted">{{ g.name }} · {{ a.date.strftime('%d/%m/%Y') }}</p>
+        <p class="lead fs-6 fw-semibold">{{ a.summary }}</p>
+        {% set ns = namespace(ul=false) %}
+        {% for para in a.body %}
+          {% if para.startswith('- ') %}
+            {% if not ns.ul %}<ul>{% set ns.ul = true %}{% endif %}<li>{{ para[2:] }}</li>
+          {% else %}
+            {% if ns.ul %}</ul>{% set ns.ul = false %}{% endif %}
+            {% if para.startswith('## ') %}<h2 class="h5 mt-3">{{ para[3:] }}</h2>{% else %}<p>{{ para }}</p>{% endif %}
+          {% endif %}
+        {% endfor %}
+        {% if ns.ul %}</ul>{% endif %}
+      </div>
+    </article>
+    <aside class="col-lg-4">
+      <div class="card card-body shadow-sm">
+        <h2 class="h6">Bài cùng chủ đề</h2>
+        {% for r in related %}
+          <a class="tool-link align-items-start" href="{{ url_for('handbook.article', slug=r.slug) }}"><span class="tool-ic tone-{{ g.tone }}"><i class="bi {{ r.icon }}"></i></span><span>{{ r.title }}</span></a>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

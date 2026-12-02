@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Sửa CV' if cv else 'Tạo CV mới' }}{% endblock %}
+{% macro f(field, col='col-12') %}
+  <div class="{{ col }}">
+    {{ field.label(class_='form-label') }}
+    {{ field(class_='form-control' + (' is-invalid' if field.errors else '')) }}
+    {% for e in field.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+    {% if field.description %}<div class="form-text">{{ field.description }}</div>{% endif %}
+  </div>
+{% endmacro %}
+{% block content %}
+<div class="container-xxl my-4 cv-editor">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('resume.index') }}"><i class="bi bi-arrow-left"></i> Mẫu CV</a>
+    <h1 class="h3 mb-0 me-auto">{{ cv.title if cv else 'Tạo CV mới' }}</h1>
+    {% if cv %}
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('resume.view', cv_id=cv.id) }}" target="_blank"><i class="bi bi-printer"></i> Xem & in</a>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('resume.download', cv_id=cv.id) }}"><i class="bi bi-download"></i> Tải PDF</a>
+      <form method="post" action="{{ url_for('resume.use_for_apply', cv_id=cv.id) }}" class="d-inline">
+        {{ form.csrf_token }}<button class="btn btn-success btn-sm rounded-pill"><i class="bi bi-send-check"></i> Dùng làm CV ứng tuyển</button></form>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <form method="post" id="cv-form" novalidate data-preview="{{ url_for('resume.preview') }}">
+        {{ form.csrf_token }}
+        <div class="card card-body shadow-sm mb-3">
+          <h2 class="cv-step"><span>1</span> Chọn mẫu và màu</h2>
+          <div class="tpl-picker mb-3">
+            {% for sub in form.template %}{% set t = templates[sub.data] %}
+              <label class="tpl-option">
+                {{ sub() }}
+                <span class="tpl-tile"><i class="bi {{ t.icon }}"></i><b>{{ t.name }}</b><small>{{ t.desc }}</small></span>
+              </label>
+            {% endfor %}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="form-label mb-0">Màu chủ đạo</span>
+            <div class="swatches">
+              {% for sub in form.color %}
+                <label title="{{ sub.label.text }}">{{ sub() }}<span style="--sw: {{ colors[sub.data][1] }}"></span></label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-body shadow-sm mb-3">
+          <h2 class="cv-step"><span>2</span> Thông tin cá nhân</h2>
+          {% if not cv %}<p class="small text-muted mb-2"><i class="bi bi-magic"></i> Đã điền sẵn từ hồ sơ UniJob của bạn, hãy sửa lại cho phù hợp.</p>{% endif %}
+          <div class="row g-3">
+            {{ f(form.full_name, 'col-md-6') }} {{ f(form.headline, 'col-md-6') }}
+            {{ f(form.email, 'col-md-6') }} {{ f(form.phone, 'col-md-6') }}
+            {{ f(form.address, 'col-md-6') }} {{ f(form.birthday, 'col-md-6') }}
+            {{ f(form.link) }}
+          </div>
+        </div>
+
+        <div class="card card-body shadow-sm mb-3">
+          <h2 class="cv-step"><span>3</span> Nội dung CV</h2>
+          <div class="row g-3">
+            {{ f(form.summary) }} {{ f(form.education) }} {{ f(form.experience) }} {{ f(form.activities) }}
+            {{ f(form.skills) }} {{ f(form.certificates) }} {{ f(form.hobbies) }}
+          </div>
+        </div>
+
+        <div class="card card-body shadow-sm mb-3 cv-save">
+          <div class="row g-2 align-items-end">
+            {{ f(form.title, 'col-sm') }}
+            <div class="col-sm-auto"><button class="btn btn-accent w-100"><i class="bi bi-floppy"></i> Lưu CV</button></div>
+          </div>
+        </div>
+      </form>
+      {% if cv %}
+        <form method="post" action="{{ url_for('resume.delete', cv_id=cv.id) }}" onsubmit="return confirm('Xóa CV này?')">
+          {{ form.csrf_token }}<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Xóa CV</button></form>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-6">
+      <div class="cv-preview-wrap">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="fw-semibold"><i class="bi bi-eye"></i> Xem trước</span>
+          <span class="small text-muted" id="cv-status">Cập nhật ngay khi bạn gõ</span>
+        </div>
+        <div class="cv-scale cv-preview shadow-sm"><iframe title="Xem trước CV" id="cv-frame"></iframe></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/cv-builder.js') }}"></script>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Cẩm nang{% endblock %}
+{% block content %}
+<section class="hero tool-hero">
+  <div class="container">
+    <h1 class="h2 mb-1">Cẩm nang</h1>
+    <p class="lead mb-0">Kinh nghiệm tìm việc, hiểu về lương và tuyển dụng dành cho sinh viên và nhà tuyển dụng.</p>
+  </div>
+</section>
+<div class="container my-4">
+  <div class="filter-pills mb-4">
+    <a href="{{ url_for('handbook.index') }}" class="{{ 'active' if not group }}">Tất cả</a>
+    {% for key, g in groups.items() %}<a href="{{ url_for('handbook.index', nhom=key) }}" class="{{ 'active' if group == key }}"><i class="bi {{ g.icon }}"></i> {{ g.name }}</a>{% endfor %}
+    <a href="{{ url_for('main.news_page') }}"><i class="bi bi-rss"></i> Tin tức (RSS)</a>
+  </div>
+  <div class="row g-3">
+    {% for a in articles %}{% set g = groups[a.group] %}
+    <div class="col-md-6 col-lg-4">
+      <a class="article-card" href="{{ url_for('handbook.article', slug=a.slug) }}">
+        <span class="article-thumb tone-{{ g.tone }}"><i class="bi {{ a.icon }}"></i></span>
+        <span class="article-body"><small class="article-group">{{ g.name }} · {{ a.date.strftime('%d/%m/%Y') }}</small>
+          <b>{{ a.title }}</b><span>{{ a.summary }}</span></span>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

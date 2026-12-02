@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.title if cv else 'Mẫu CV' }} · UniJob</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  {{ bootstrap.load_icon_font_css() }}
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/cv.css') }}" rel="stylesheet">
+</head>
+<body class="cv-body{% if embed %} cv-embed{% endif %}">
+{% from 'resume/_sheet.html' import sheet %}
+{% if not embed and cv %}
+  <div class="cv-toolbar">
+    <a class="cv-btn" href="{{ url_for('resume.edit', cv_id=cv.id) }}"><i class="bi bi-arrow-left"></i> Quay lại chỉnh sửa</a>
+    <span class="cv-toolbar-title">{{ cv.title }}</span>
+    <a class="cv-btn" href="{{ url_for('resume.download', cv_id=cv.id) }}"><i class="bi bi-download"></i> Tải PDF</a>
+    <button class="cv-btn cv-btn-primary" type="button" onclick="window.print()"><i class="bi bi-printer"></i> In / Lưu PDF</button>
+  </div>
+{% endif %}
+{{ sheet(d, template, accent) }}
+</body>
+</html>

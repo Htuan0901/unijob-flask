@@ -1,0 +1,39 @@
+{% extends 'tools/_layout.html' %}
+{% from 'tools/_fields.html' import money_field, plain_field, segmented %}
+{% block tool_form %}
+  {{ segmented(form.contract) }}
+  {{ money_field(form.income) }}
+  <div class="row">
+    <div class="col-sm-8">{{ money_field(form.insurance) }}</div>
+    {{ plain_field(form.dependents, 'col-sm-4') }}
+  </div>
+  {{ money_field(form.other) }}
+{% endblock %}
+{% block tool_result %}
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6"><div class="big-num bad"><small>Thuế TNCN phải nộp / tháng</small><b>{{ result.tax|money }} đ</b></div></div>
+    <div class="col-sm-6"><div class="big-num"><small>Ước tính cả năm (12 tháng)</small><b>{{ (result.tax * 12)|money }} đ</b></div></div>
+  </div>
+  {% if result.contract == 'short' %}
+    <p class="mb-0">Hợp đồng dưới 3 tháng hoặc không ký hợp đồng: {% if result.tax %}khấu trừ 10% trên {{ result.income|money }} đ.{% else %}thu nhập dưới 2 triệu đồng mỗi lần trả nên chưa bị khấu trừ.{% endif %}
+      Cuối năm nếu tổng thu nhập chưa tới mức phải nộp, bạn có thể làm cam kết 08/CK-TNCN hoặc quyết toán để được hoàn.</p>
+  {% else %}
+  <table class="table table-sm calc-table">
+    <tr><td>Tổng thu nhập</td><td class="text-end">{{ result.income|money }}</td></tr>
+    <tr class="minus"><td>Bảo hiểm bắt buộc</td><td class="text-end">− {{ result.insurance|money }}</td></tr>
+    <tr class="minus"><td>Giảm trừ gia cảnh</td><td class="text-end">− {{ result.deduction|money }}</td></tr>
+    {% if result.other %}<tr class="minus"><td>Giảm trừ khác</td><td class="text-end">− {{ result.other|money }}</td></tr>{% endif %}
+    <tr class="total"><td>Thu nhập tính thuế</td><td class="text-end">{{ result.taxable|money }}</td></tr>
+  </table>
+  {% include 'tools/_brackets.html' %}
+  <p class="small text-muted mt-2 mb-0">Thuế suất thực tế: {{ '%.1f'|format(result.effective_rate * 100)|replace('.', ',') }}% tổng thu nhập.</p>
+  {% endif %}
+{% endblock %}
+{% block tool_notes %}
+  <ul class="ps-3 mb-0">
+    <li>Hợp đồng từ 3 tháng: thuế = biểu lũy tiến 5 bậc trên thu nhập tính thuế.</li>
+    <li>Thu nhập tính thuế = tổng thu nhập − bảo hiểm bắt buộc − giảm trừ gia cảnh − giảm trừ khác.</li>
+    <li>Giảm trừ: bản thân {{ calc.PERSONAL_DEDUCTION|money }} đ, mỗi người phụ thuộc {{ calc.DEPENDENT_DEDUCTION|money }} đ/tháng.</li>
+    <li>Thời vụ, dưới 3 tháng: khấu trừ 10% khi mỗi lần trả từ 2 triệu đồng, thường gặp với việc part-time của sinh viên.</li>
+  </ul>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Công cụ{% endblock %}
+{% block content %}
+<section class="hero tool-hero">
+  <div class="container">
+    <h1 class="h2 mb-1">Công cụ cho người đi làm</h1>
+    <p class="lead mb-0">Tính lương, thuế, bảo hiểm và tra cứu mức lương thị trường, miễn phí và không cần đăng nhập.</p>
+  </div>
+</section>
+<div class="container my-4">
+  <div class="row g-3">
+    {% for t in tools_list %}
+    <div class="col-md-6">
+      <a class="tool-tile" href="{{ url_for(t.endpoint) }}">
+        <span class="tool-ic tone-{{ t.tone }} lg"><i class="bi {{ t.icon }}"></i></span>
+        <span><b>{{ t.name }}</b><small>{{ t.desc }}</small></span>
+        <i class="bi bi-arrow-up-right ms-auto"></i>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

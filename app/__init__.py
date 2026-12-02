@@ -49,6 +49,9 @@ def create_app(config_name='default'):
     from .admin import admin as admin_bp
     from .api import api as api_bp
     from .ai import ai as ai_bp
+    from .resume import resume as resume_bp
+    from .tools import tools as tools_bp
+    from .handbook import handbook as handbook_bp
     from .errors import errors as errors_bp
 
     app.register_blueprint(main_bp)
@@ -58,6 +61,9 @@ def create_app(config_name='default'):
     app.register_blueprint(admin_bp, url_prefix='/admin')
     app.register_blueprint(api_bp, url_prefix='/api')
     app.register_blueprint(ai_bp, url_prefix='/ai')
+    app.register_blueprint(resume_bp, url_prefix='/tao-cv')
+    app.register_blueprint(tools_bp, url_prefix='/cong-cu')
+    app.register_blueprint(handbook_bp, url_prefix='/cam-nang')
     app.register_blueprint(errors_bp)
     csrf.exempt(api_bp)   # REST API xác thực bằng token, không dùng cookie phiên
 

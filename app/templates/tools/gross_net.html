@@ -1,0 +1,48 @@
+{% extends 'tools/_layout.html' %}
+{% from 'tools/_fields.html' import money_field, plain_field, segmented %}
+{% block tool_form %}
+  {{ segmented(form.direction) }}
+  {{ money_field(form.amount) }}
+  <div class="row">
+    {{ plain_field(form.dependents, 'col-sm-4') }}
+    {{ plain_field(form.region, 'col-sm-8') }}
+  </div>
+  {{ money_field(form.insured) }}
+{% endblock %}
+{% block tool_result %}
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6"><div class="big-num"><small>Lương Gross</small><b>{{ result.gross|money }} đ</b></div></div>
+    <div class="col-sm-6"><div class="big-num ok"><small>Lương Net (thực nhận)</small><b>{{ result.net|money }} đ</b></div></div>
+  </div>
+  <h3 class="h6">Diễn giải (người lao động)</h3>
+  <table class="table table-sm align-middle calc-table">
+    <tr><td>Lương Gross</td><td class="text-end">{{ result.gross|money }}</td></tr>
+    {% for k, v in result.insurance.items() %}
+      <tr class="minus"><td>{{ calc.INSURANCE_LABELS[k] }} ({{ (calc.EMPLOYEE_RATES[k] * 100)|round(1)|string|replace('.0', '')|replace('.', ',') }}%)</td><td class="text-end">− {{ v|money }}</td></tr>
+    {% endfor %}
+    <tr><td>Thu nhập trước thuế</td><td class="text-end">{{ (result.gross - result.insurance_total)|money }}</td></tr>
+    <tr class="text-muted"><td>Giảm trừ gia cảnh (bản thân{% if result.dependents %} + {{ result.dependents }} người phụ thuộc{% endif %})</td><td class="text-end">{{ result.deduction|money }}</td></tr>
+    <tr class="text-muted"><td>Thu nhập tính thuế</td><td class="text-end">{{ result.taxable|money }}</td></tr>
+    <tr class="minus"><td>Thuế thu nhập cá nhân</td><td class="text-end">− {{ result.tax|money }}</td></tr>
+    <tr class="total"><td>Lương Net</td><td class="text-end">{{ result.net|money }}</td></tr>
+  </table>
+  {% if result.tax %}{% include 'tools/_brackets.html' %}{% endif %}
+  <h3 class="h6 mt-3">Người sử dụng lao động trả</h3>
+  <table class="table table-sm calc-table mb-0">
+    <tr><td>Lương Gross</td><td class="text-end">{{ result.gross|money }}</td></tr>
+    {% for k, v in result.employer.items() %}
+      <tr><td>{{ calc.INSURANCE_LABELS[k] }} ({{ (calc.EMPLOYER_RATES[k] * 100)|round(1)|string|replace('.0', '')|replace('.', ',') }}%)</td><td class="text-end">{{ v|money }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td>Tổng chi phí</td><td class="text-end">{{ result.employer_cost|money }}</td></tr>
+  </table>
+{% endblock %}
+{% block tool_notes %}
+  <ul class="ps-3 mb-0">
+    <li>Bảo hiểm người lao động đóng: BHXH 8%, BHYT 1,5%, BHTN 1%.</li>
+    <li>Lương đóng BHXH, BHYT tối đa 20 lần lương cơ sở ({{ calc.BASE_SALARY|money }} đ), tức {{ (20 * calc.BASE_SALARY)|money }} đ.</li>
+    <li>Lương đóng BHTN tối đa 20 lần lương tối thiểu vùng.</li>
+    <li>Giảm trừ gia cảnh: bản thân {{ calc.PERSONAL_DEDUCTION|money }} đ, mỗi người phụ thuộc {{ calc.DEPENDENT_DEDUCTION|money }} đ/tháng.</li>
+    <li>Thuế theo biểu lũy tiến 5 bậc (5% đến 35%).</li>
+    <li>Chưa tính phụ cấp miễn thuế (ăn trưa, điện thoại…) và đoàn phí công đoàn.</li>
+  </ul>
+{% endblock %}

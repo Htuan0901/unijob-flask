@@ -1,0 +1,13 @@
+<details class="mt-2 mb-1" open>
+  <summary class="small fw-semibold">Thuế theo từng bậc</summary>
+  <table class="table table-sm small calc-table mt-2 mb-0">
+    <thead><tr><th>Bậc</th><th>Phần thu nhập tính thuế/tháng</th><th>Thuế suất</th><th class="text-end">Thu nhập trong bậc</th><th class="text-end">Thuế</th></tr></thead>
+    <tbody>
+    {% for b in result.brackets %}
+      <tr class="{{ '' if b.amount else 'text-muted' }}"><td>{{ b.level }}</td>
+        <td>{% if b.to %}{{ (b.from / 1000000)|int }} – {{ (b.to / 1000000)|int }} triệu{% else %}Trên {{ (b.from / 1000000)|int }} triệu{% endif %}</td>
+        <td>{{ (b.rate * 100)|int }}%</td><td class="text-end">{{ b.amount|money }}</td><td class="text-end">{{ b.tax|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
