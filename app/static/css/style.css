@@ -672,3 +672,13 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .about-avatar { flex: 0 0 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff;
                 font-weight: 800; font-size: 1.2rem; }
 .about-demo td, .about-demo th { font-size: .88rem; }
+
+/* Nút Quay về */
+.btn-back { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .95rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+            background: var(--info-soft); color: var(--info); transition: all .18s ease; }
+.btn-back:hover { background: var(--info); color: #fff; box-shadow: 0 4px 12px rgba(47,95,208,.25); }
+.btn-back:hover i { transform: translateX(-3px); }
+.btn-back i { transition: transform .2s ease; }
+.hero .btn-back { background: rgba(255,255,255,.12); color: #fff; }
+.hero .btn-back:hover { background: #fff; color: var(--ink); }
+.back-row { padding-top: 1rem; margin-bottom: 1rem; }

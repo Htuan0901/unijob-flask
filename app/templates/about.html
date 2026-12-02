@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
+{% set hero_back = true %}
 {% block title %}Giới thiệu{% endblock %}
 {% block content %}
 <section class="hero tool-hero">
   <div class="container">
-    <span class="about-badge"><i class="bi bi-mortarboard"></i> Đồ án môn Lập trình Python nâng cao · Khoa CNTT, Trường Đại học Văn Lang</span>
+    <div class="d-flex flex-wrap gap-2 align-items-center">{% include '_back.html' %}
+    <span class="about-badge"><i class="bi bi-mortarboard"></i> Đồ án môn Lập trình Python nâng cao · Khoa CNTT, Trường Đại học Văn Lang</span></div>
     <h1 class="h2 mt-3 mb-2">Về UniJob</h1>
     <p class="lead mb-0" style="max-width:760px">Nền tảng việc làm part-time hai chiều, kết nối <b class="text-white">sinh viên</b> cần việc làm thêm
       với <b class="text-white">nhà tuyển dụng</b> cần người làm linh hoạt theo ca, theo giờ. Toàn bộ hệ thống được nhóm xây dựng bằng Python và Flask.</p>
@@ -121,8 +123,8 @@
           </div>
           {% endfor %}
         </div>
-        <p class="text-muted small mb-0 mt-3">Giảng viên hướng dẫn: <b class="text-body">ThS. Nguyễn Thị Mỹ Linh</b>. Đồ án phát triển tiếp đề tài UniJob
-          của nhóm ở môn Chuyên đề tốt nghiệp 2 (bản gốc Spring Boot + React), được viết lại hoàn toàn bằng Python/Flask.</p>
+        <p class="text-muted small mb-0 mt-3">Giảng viên hướng dẫn: <b class="text-body">ThS. Nguyễn Thị Mỹ Linh</b>. Hệ thống được viết hoàn toàn bằng Python/Flask,
+          vận dụng các nội dung đã học trong môn: Jinja2, Flask-WTF, SQLAlchemy, Flask-Mail, lập trình mạng và giao diện Tkinter.</p>
       </div>
     </div>
     <div class="col-lg-5">

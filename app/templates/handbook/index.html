@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
+{% set hero_back = true %}
 {% block title %}Cẩm nang{% endblock %}
 {% block content %}
 <section class="hero tool-hero">
   <div class="container">
+    <div class="mb-3">{% include '_back.html' %}</div>
     <h1 class="h2 mb-1">Cẩm nang</h1>
     <p class="lead mb-0">Kinh nghiệm tìm việc, hiểu về lương và tuyển dụng dành cho sinh viên và nhà tuyển dụng.</p>
   </div>

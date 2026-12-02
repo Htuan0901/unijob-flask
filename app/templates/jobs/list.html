@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% set hero_back = true %}
 {% from '_macros.html' import job_card, pagination_nav, field %}
 {% block title %}Việc làm{% endblock %}
 {% block content %}
@@ -7,6 +8,7 @@
 <section class="hero hero-compact mb-4">
   <div class="hero-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="container">
+    <div class="mb-3">{% include '_back.html' %}</div>
     <h1 class="fw-bold mb-1 hero-in">Tìm việc làm thêm{% if city_name %} tại {{ city_name }}{% endif %}</h1>
     <p class="lead mb-3 hero-in hero-in-2">
       <b class="text-white">{{ pagination.total }}</b> việc phù hợp

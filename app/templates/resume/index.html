@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
+{% set hero_back = true %}
 {% block title %}Tạo CV{% endblock %}
 {% block content %}
 <section class="hero cv-hero">
   <div class="container">
+    <div class="mb-3">{% include '_back.html' %}</div>
     <div class="row align-items-center g-4">
       <div class="col-lg-7">
         <span class="cv-hero-tag"><i class="bi bi-stars"></i> Miễn phí cho sinh viên</span>

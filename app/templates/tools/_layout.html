@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
+{% set hero_back = true %}
 {# Bố cục chung của các công cụ: banner nhỏ, cột trái form + kết quả, cột phải giả định + công cụ khác #}
 {% block title %}{{ me.name }}{% endblock %}
 {% block content %}
 <section class="hero tool-hero">
   <div class="container">
+    <div class="mb-3">{% include '_back.html' %}</div>
     <nav class="small mb-2"><a href="{{ url_for('tools.index') }}">Công cụ</a> <i class="bi bi-chevron-right"></i> {{ me.name }}</nav>
     <div class="d-flex align-items-center gap-3">
       <span class="tool-ic tone-{{ me.tone }} lg"><i class="bi {{ me.icon }}"></i></span>

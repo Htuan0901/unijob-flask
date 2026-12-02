@@ -195,6 +195,9 @@
       {% endfor %}
   </div>{% endif %}
   {% endwith %}
+  {% if request.endpoint and request.endpoint not in ('main.index', 'ai.assistant') and not hero_back %}
+  <div class="container back-row">{% include '_back.html' %}</div>
+  {% endif %}
   {% block content %}{% endblock %}
 </main>
 
