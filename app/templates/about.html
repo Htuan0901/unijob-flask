@@ -1,21 +1,144 @@
 {% extends 'base.html' %}
 {% block title %}Giới thiệu{% endblock %}
 {% block content %}
-<div class="container" style="max-width:860px">
-  <h3>Về UniJob</h3>
-  <p>UniJob là nền tảng hai chiều kết nối <strong>sinh viên</strong> tìm việc làm thêm với <strong>nhà tuyển dụng</strong>.
-  Luồng nghiệp vụ: đăng tin → ứng tuyển → duyệt → hoàn thành → đánh giá hai chiều.</p>
-  <h5>Công nghệ</h5>
-  <ul>
-    <li>Flask (application factory, blueprint), Jinja2 + Bootstrap 5, Flask-WTF (CSRF, validator)</li>
-    <li>Flask-SQLAlchemy + Flask-Migrate (SQLite/MySQL/PostgreSQL), Flask-Login, Flask-Mail (gửi trong luồng nền)</li>
-    <li>Lập trình mạng: REST API JSON + token, urllib gọi API tỷ giá, bản đồ OpenStreetMap, RSS (XML), LLM</li>
-    <li>Dữ liệu: gợi ý việc làm TF-IDF, phân loại ngành Naive Bayes, thống kê lương VietJobs, biểu đồ Matplotlib</li>
-  </ul>
-  <h5>Tài khoản demo</h5>
-  <table class="table table-sm bg-white w-auto"><tr><th>Vai trò</th><th>Email</th><th>Mật khẩu</th></tr>
-    <tr><td>Sinh viên</td><td>sv@unijob.vn</td><td>Sinhvien@123</td></tr>
-    <tr><td>Nhà tuyển dụng</td><td>ntd@unijob.vn</td><td>Tuyendung@123</td></tr>
-    <tr><td>Quản trị viên</td><td>admin@unijob.vn</td><td>Admin@123</td></tr></table>
+<section class="hero tool-hero">
+  <div class="container">
+    <span class="about-badge"><i class="bi bi-mortarboard"></i> Đồ án môn Lập trình Python nâng cao · Khoa CNTT, Trường Đại học Văn Lang</span>
+    <h1 class="h2 mt-3 mb-2">Về UniJob</h1>
+    <p class="lead mb-0" style="max-width:760px">Nền tảng việc làm part-time hai chiều, kết nối <b class="text-white">sinh viên</b> cần việc làm thêm
+      với <b class="text-white">nhà tuyển dụng</b> cần người làm linh hoạt theo ca, theo giờ. Toàn bộ hệ thống được nhóm xây dựng bằng Python và Flask.</p>
+  </div>
+</section>
+
+<div class="container my-4 about-page">
+  {# ---------------- số liệu ---------------- #}
+  <div class="row g-3 mb-4">
+    {% for num, label in [('92', 'route (đường dẫn) trong ứng dụng'), ('55', 'trang giao diện Jinja2'),
+                          ('94', 'test tự động bằng pytest'), ('36.457', 'tin VietJobs dùng cho gợi ý & thống kê lương')] %}
+    <div class="col-6 col-lg-3"><div class="stat h-100"><div class="num">{{ num }}</div><small class="text-muted">{{ label }}</small></div></div>
+    {% endfor %}
+  </div>
+
+  {# ---------------- bài toán ---------------- #}
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <h2 class="about-h">Vì sao có UniJob?</h2>
+      <p>Sinh viên rất cần việc làm thêm để trang trải chi phí học tập và tích lũy kinh nghiệm. Ở chiều ngược lại, cửa hàng, quán cà phê,
+        trung tâm gia sư và doanh nghiệp nhỏ thường cần người làm ngắn hạn. Hai bên hiện vẫn tìm nhau chủ yếu qua nhóm Facebook, Zalo
+        hoặc các trang tuyển dụng vốn thiết kế cho việc toàn thời gian.</p>
+      <p class="mb-0">UniJob ra đời để chuẩn hóa tin đăng, gợi ý đúng việc cho đúng người và giúp hai bên tin tưởng nhau hơn.</p>
+    </div>
+    <div class="col-lg-7">
+      <div class="row g-3">
+        {% for tone, icon, title, text in [
+          ('red', 'bi-card-text', 'Tin đăng thiếu thông tin', 'Không ghi rõ lương theo giờ, ca hay tháng, khung giờ làm, số người cần tuyển và hạn nộp.'),
+          ('yellow', 'bi-star-half', 'Thiếu đánh giá hai chiều', 'Sinh viên khó biết nhà tuyển dụng có uy tín, nhà tuyển dụng khó biết ứng viên có đáng tin.'),
+          ('blue', 'bi-funnel', 'Phải tự lọc thủ công', 'Không có gợi ý việc phù hợp với kỹ năng, ngành học và khu vực sinh sống.'),
+          ('green', 'bi-inboxes', 'Hồ sơ rời rạc', 'Nhà tuyển dụng nhận CV qua tin nhắn, không có nơi theo dõi trạng thái ứng viên.')] %}
+        <div class="col-sm-6">
+          <div class="about-card h-100">
+            <span class="tool-ic tone-{{ tone }}"><i class="bi {{ icon }}"></i></span>
+            <b>{{ title }}</b><small>{{ text }}</small>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {# ---------------- luồng nghiệp vụ ---------------- #}
+  <div class="about-box mb-4">
+    <h2 class="about-h">Luồng nghiệp vụ trung tâm</h2>
+    <ol class="about-flow">
+      {% for icon, step in [('bi-megaphone', 'Nhà tuyển dụng đăng tin'), ('bi-search', 'Sinh viên tìm kiếm và ứng tuyển'),
+                            ('bi-person-check', 'Nhà tuyển dụng duyệt hồ sơ'), ('bi-check2-circle', 'Hoàn thành công việc'),
+                            ('bi-star', 'Hai bên đánh giá lẫn nhau')] %}
+      <li><span><i class="bi {{ icon }}"></i></span>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    <p class="text-muted small mb-0 mt-3">Mỗi bước đều gửi thông báo trên web và email cho bên liên quan. Các chuyển trạng thái của tin và hồ sơ
+      được kiểm soát bằng bảng quy tắc, thao tác không hợp lệ sẽ bị từ chối.</p>
+  </div>
+
+  {# ---------------- chức năng ---------------- #}
+  <h2 class="about-h">Chức năng chính</h2>
+  <div class="row g-3 mb-4">
+    {% for tone, icon, title, items in [
+      ('blue', 'bi-mortarboard', 'Sinh viên', ['Hồ sơ cá nhân, tải lên CV PDF', 'Ứng tuyển kèm thư giới thiệu, rút hồ sơ', 'Lưu việc, theo dõi công ty',
+                                             'Thông báo việc làm (job alert)', 'Gợi ý việc làm và kỹ năng còn thiếu', 'Đánh giá nhà tuyển dụng']),
+      ('red', 'bi-building', 'Nhà tuyển dụng', ['Hồ sơ công ty', 'Đăng, sửa, đóng tin tuyển dụng', 'Gợi ý ngành nghề và mức lương khi đăng tin',
+                                                'Ứng viên xếp theo điểm phù hợp', 'Xem CV, nhận hoặc từ chối hồ sơ', 'Tìm ứng viên theo kỹ năng']),
+      ('green', 'bi-shield-check', 'Quản trị viên', ['Bảng thống kê với 4 biểu đồ Matplotlib', 'Khóa, mở tài khoản người dùng', 'Xác minh công ty',
+                                                     'Ẩn tin vi phạm', 'Xuất hồ sơ ra CSV', 'Hộp thư đi của hệ thống']),
+      ('yellow', 'bi-stars', 'Tiện ích cho mọi người', ['Tạo CV với 3 mẫu, xem trước trực tiếp, tải PDF', 'Công cụ tính Gross/Net, thuế TNCN, BHXH',
+                                                        'Tra cứu lương thị trường, quy đổi tiền tệ', 'Cẩm nang nghề nghiệp',
+                                                        'Trợ lý AI trả lời và gợi ý việc làm', 'REST API và ứng dụng desktop Tkinter'])] %}
+    <div class="col-md-6 col-xl-3">
+      <div class="about-box h-100">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="tool-ic tone-{{ tone }}"><i class="bi {{ icon }}"></i></span><b class="fs-6">{{ title }}</b>
+        </div>
+        <ul class="about-list">{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {# ---------------- công nghệ ---------------- #}
+  <div class="about-box mb-4">
+    <h2 class="about-h">Công nghệ sử dụng</h2>
+    <div class="about-tech">
+      {% for group, techs in [
+        ('Web', ['Flask 3', 'Blueprint', 'Jinja2', 'Bootstrap 5', 'Flask-WTF', 'Flask-Login']),
+        ('Dữ liệu', ['Flask-SQLAlchemy', 'Flask-Migrate', 'SQLite', 'PostgreSQL (Neon)']),
+        ('Email', ['Flask-Mail', 'Brevo API', '11 mẫu email']),
+        ('Lập trình mạng', ['REST API + token', 'JSON / XML', 'API tỷ giá', 'OpenStreetMap', 'RSS']),
+        ('AI & dữ liệu', ['Google Gemini (RAG)', 'TF-IDF', 'Naive Bayes', 'NumPy', 'Matplotlib']),
+        ('Khác', ['fpdf2 (xuất CV PDF)', 'Tkinter', 'pytest', 'Docker', 'Gunicorn', 'Render'])] %}
+      <div class="about-tech-row">
+        <span class="about-tech-label">{{ group }}</span>
+        <div class="d-flex flex-wrap gap-2">{% for t in techs %}<span class="about-chip">{{ t }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ---------------- nhóm thực hiện ---------------- #}
+  <div class="row g-3 mb-4">
+    <div class="col-lg-7">
+      <div class="about-box h-100">
+        <h2 class="about-h">Nhóm thực hiện</h2>
+        <div class="row g-3">
+          {% for initials, name, role, desc in [
+            ('Q', 'Hồ Thị Ngọc Quỳnh', 'Giao diện, form, kiểm thử', 'Các trang Jinja2 và giao diện, form Flask-WTF, khung chat AI, mẫu email, tải CV PDF, bộ test, báo cáo và slide.'),
+            ('T', 'Nguyễn Hoàng Tuấn', 'CSDL, nghiệp vụ, mạng, AI', 'Mô hình dữ liệu, luồng nghiệp vụ, REST API, gợi ý và phân loại, trợ lý AI, ứng dụng desktop, triển khai lên Internet.')] %}
+          <div class="col-md-6">
+            <div class="about-member">
+              <span class="about-avatar">{{ initials }}</span>
+              <div><b>{{ name }}</b><small class="d-block text-info fw-semibold">{{ role }}</small>
+                <small class="text-muted">{{ desc }}</small></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="text-muted small mb-0 mt-3">Giảng viên hướng dẫn: <b class="text-body">ThS. Nguyễn Thị Mỹ Linh</b>. Đồ án phát triển tiếp đề tài UniJob
+          của nhóm ở môn Chuyên đề tốt nghiệp 2 (bản gốc Spring Boot + React), được viết lại hoàn toàn bằng Python/Flask.</p>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="about-box h-100">
+        <h2 class="about-h">Tài khoản dùng thử</h2>
+        <table class="table table-sm align-middle mb-0 about-demo">
+          <tr><th>Vai trò</th><th>Email</th><th>Mật khẩu</th></tr>
+          <tr><td>Sinh viên</td><td>sv@unijob.vn</td><td><code>Sinhvien@123</code></td></tr>
+          <tr><td>Nhà tuyển dụng</td><td>ntd@unijob.vn</td><td><code>Tuyendung@123</code></td></tr>
+          <tr><td>Quản trị viên</td><td>admin@unijob.vn</td><td><code>Admin@123</code></td></tr>
+        </table>
+        {% if not current_user.is_authenticated %}
+        <a class="btn btn-danger rounded-pill mt-3 w-100" href="{{ url_for('auth.login') }}">Đăng nhập dùng thử</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}

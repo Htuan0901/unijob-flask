@@ -637,3 +637,38 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .footer-bottom { border-top: 1px solid var(--line); padding: 1rem 0; color: var(--muted); font-size: .88rem; }
 @media (max-width: 767.98px) { .footer-bottom { padding-bottom: 5.5rem; } }   /* chừa chỗ cho nút chat nổi */
 .footer-contact a { word-break: break-all; }
+
+/* Trang Giới thiệu */
+.about-badge { display: inline-flex; gap: .45rem; align-items: center; padding: .35rem .9rem; border-radius: 999px;
+               background: rgba(255,255,255,.12); color: #dfe6f5; font-size: .88rem; font-weight: 600; }
+.about-h { font-size: 1.2rem; font-weight: 800; margin-bottom: .9rem; }
+.about-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem; }
+.about-card { display: flex; flex-direction: column; gap: .45rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+.about-card small { color: var(--muted); }
+.about-card .tool-ic { width: 34px; align-self: flex-start; }
+.about-flow { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; margin: 0; padding: 0; }
+.about-flow li { counter-increment: s; position: relative; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+                 text-align: center; font-weight: 600; font-size: .93rem; }
+.about-flow li > span { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
+                        background: var(--info-soft); color: var(--info); position: relative; z-index: 1; }
+.about-flow li > span::after { content: counter(s); position: absolute; top: -4px; right: -6px; width: 20px; height: 20px; border-radius: 50%;
+                               background: var(--signal); color: #fff; font-size: .7rem; display: grid; place-items: center; }
+.about-flow li:not(:last-child)::after { content: ""; position: absolute; top: 26px; left: calc(50% + 32px); right: calc(-50% + 32px);
+                                         border-top: 2px dashed var(--line-2); }
+@media (max-width: 767.98px) {
+  .about-flow { grid-template-columns: 1fr; }
+  .about-flow li { flex-direction: row; text-align: left; }
+  .about-flow li::after { display: none; }
+}
+.about-list { margin: 0; padding-left: 1.1rem; color: var(--ink-2); }
+.about-list li { margin-bottom: .3rem; }
+.about-list li::marker { color: var(--info); }
+.about-tech { display: grid; gap: .8rem; }
+.about-tech-row { display: grid; grid-template-columns: 130px 1fr; gap: .8rem; align-items: start; }
+.about-tech-label { font-weight: 700; color: var(--muted); padding-top: .2rem; }
+.about-chip { padding: .25rem .8rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: .88rem; font-weight: 500; }
+@media (max-width: 575.98px) { .about-tech-row { grid-template-columns: 1fr; gap: .4rem; } }
+.about-member { display: flex; gap: .9rem; align-items: flex-start; padding: .9rem; border-radius: 12px; background: var(--paper); height: 100%; }
+.about-avatar { flex: 0 0 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff;
+                font-weight: 800; font-size: 1.2rem; }
+.about-demo td, .about-demo th { font-size: .88rem; }
