@@ -2,12 +2,17 @@
 {% from '_macros.html' import job_card %}
 {% block title %}Việc làm part-time cho sinh viên{% endblock %}
 {% block content %}
-<section class="hero py-5 mb-4">
-  <div class="hero-deco" aria-hidden="true"><i></i><i></i><i></i></div>
+<section class="hero hero-home mb-4">
+  <div class="hero-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="container">
-    <h1 class="fw-bold mb-2">Tìm việc làm thêm phù hợp lịch học</h1>
-    <p class="lead mb-4">{{ total }} việc đang tuyển từ {{ companies }} nhà tuyển dụng · gợi ý bằng AI theo hồ sơ của bạn</p>
-    <form class="row g-2 bg-white p-2 rounded-3 shadow" action="{{ url_for('main.jobs') }}" method="get">
+    <div class="hero-float d-none d-xl-block" aria-hidden="true">
+      <span class="hf-card hf-1"><i class="bi bi-cup-hot"></i> Barista ca tối · 25k/giờ</span>
+      <span class="hf-card hf-2"><i class="bi bi-mortarboard"></i> Gia sư Toán · Q.3</span>
+      <span class="hf-card hf-3"><i class="bi bi-laptop"></i> Thực tập Python · Remote</span>
+    </div>
+    <h1 class="fw-bold mb-2 hero-in">Tìm việc làm thêm phù hợp lịch học</h1>
+    <p class="lead mb-4 hero-in hero-in-2">{{ total }} việc đang tuyển từ {{ companies }} nhà tuyển dụng · gợi ý bằng AI theo hồ sơ của bạn</p>
+    <form class="row g-2 bg-white p-2 rounded-3 shadow hero-in hero-in-3" action="{{ url_for('main.jobs') }}" method="get">
       <div class="col-md-5">{{ form.q(class_='form-control form-control-lg', placeholder='Vị trí, kỹ năng: barista, gia sư, Python...') }}</div>
       <div class="col-md-3">{{ form.category(class_='form-select form-select-lg') }}</div>
       <div class="col-md-2">{{ form.city(class_='form-select form-select-lg') }}</div>

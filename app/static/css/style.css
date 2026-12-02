@@ -157,6 +157,54 @@ body { background: radial-gradient(1200px 400px at 100% 0, #eef3ff 0, transparen
 .hero h1 { color: #fff; }
 .hero h1::after { content: ""; display: block; width: 64px; height: 5px; border-radius: 3px; margin-top: .6rem; background: var(--stripe); }
 
+/* Hero trang chủ: cao hơn + chuyển động nhẹ (chỉ CSS, không thư viện) */
+.hero-home { padding: 4.5rem 0 4.75rem; min-height: 360px; display: flex; align-items: center;
+             background: linear-gradient(120deg, #1b2a4a 0%, #24407a 35%, #2f5fd0 65%, #24407a 85%, #1b2a4a 100%);
+             background-size: 300% 300%; animation: heroGradient 18s ease-in-out infinite; }
+.hero-home > .container { width: 100%; }
+.hero-home h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+.hero-home .lead { font-size: 1.2rem; }
+@keyframes heroGradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+.hero-home .hero-deco i { animation: heroFloat 9s ease-in-out infinite; }
+.hero-home .hero-deco i:nth-child(1) { width: 150px; height: 150px; right: 5%; top: -40px; }
+.hero-home .hero-deco i:nth-child(2) { width: 96px; height: 96px; right: 18%; bottom: -30px; animation-duration: 11s; animation-delay: -3s; }
+.hero-home .hero-deco i:nth-child(3) { width: 64px; height: 64px; right: 2.5%; bottom: 40px; animation-duration: 8s; animation-delay: -5s; }
+.hero-home .hero-deco i:nth-child(4) { width: 44px; height: 44px; left: 46%; top: 22px; background: #5b8def; opacity: .4; animation-duration: 12s; animation-delay: -2s; }
+.hero-home .hero-deco i:nth-child(5) { width: 28px; height: 28px; left: 3%; bottom: 26px; background: var(--shift); opacity: .35; animation-duration: 10s; animation-delay: -6s; }
+.hero-home .hero-deco i:nth-child(6) { width: 220px; height: 220px; left: -70px; top: -110px; background: #fff; opacity: .05; border-radius: 40px; animation: heroSpin 40s linear infinite; }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(12deg); }
+  50%      { transform: translateY(-18px) rotate(24deg); }
+}
+@keyframes heroSpin { to { transform: rotate(372deg); } }
+
+/* Thẻ "tin việc" nhỏ trôi bên phải tiêu đề (chỉ màn hình lớn) */
+.hero-float { position: absolute; top: 0; right: calc(var(--bs-gutter-x) * .5); width: 260px; height: 150px; pointer-events: none; }
+.hf-card { position: absolute; display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+           padding: .5rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600; color: #fff;
+           background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+           backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(10,20,45,.25);
+           animation: heroBob 6s ease-in-out infinite; }
+.hf-card i { color: var(--shift); }
+.hf-1 { right: 30px; top: -26px; }
+.hf-2 { right: 0;    top: 22px; animation-delay: -2s; animation-duration: 7s; }
+.hf-2 i { color: #7ee2c3; }
+.hf-3 { right: 22px; top: 70px; animation-delay: -4s; animation-duration: 8s; }
+.hf-3 i { color: #ffb3ad; }
+@keyframes heroBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Chữ và ô tìm kiếm hiện dần khi mở trang */
+.hero-in { animation: heroIn .7s ease-out both; }
+.hero-in-2 { animation-delay: .12s; }
+.hero-in-3 { animation-delay: .24s; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 767px) { .hero-home { padding: 3rem 0 3.25rem; min-height: 0; } .hero-home .lead { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-home, .hero-home .hero-deco i, .hf-card, .hero-in { animation: none !important; }
+}
+
 /* Bảng tông màu dùng chung: thẻ danh mục, ô thống kê */
 .tone-0 { --tone: var(--info);   --tone-soft: var(--info-soft); }
 .tone-1 { --tone: var(--signal); --tone-soft: var(--signal-soft); }
