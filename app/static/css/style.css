@@ -618,3 +618,21 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .cv-preview { border-radius: var(--r-md); border: 1px solid var(--line); }
 .cv-save { position: sticky; bottom: 0; z-index: 3; border-top: 3px solid var(--shift); }
 @media (max-width: 991.98px) { .cv-preview-wrap { position: static; } }
+
+/* Chân trang nhiều cột */
+.site-footer { font-size: .95rem; }
+.site-footer .brand-stripe { margin: 0; }
+.footer-main { padding-top: 2.6rem; padding-bottom: 2rem; }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; color: var(--ink) !important; margin-bottom: .6rem; }
+.footer-brand .brand-mark { background: var(--ink); }
+.footer-desc { color: var(--muted); line-height: 1.65; max-width: 380px; }
+.footer-badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+.footer-badges span { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 999px;
+  background: var(--info-soft); color: var(--info); font-size: .82rem; font-weight: 600; }
+.site-footer h6 { font-weight: 700; color: var(--ink); margin-bottom: .8rem; font-size: 1rem; }
+.footer-main a:not(.footer-brand):not(.d-inline) { display: block; padding: .22rem 0; color: var(--ink-2); }
+.footer-main a:hover { color: var(--info) !important; }
+.footer-contact { display: flex; gap: .5rem; margin-bottom: .45rem; color: var(--ink-2); line-height: 1.45; }
+.footer-contact i { color: var(--info); }
+.footer-bottom { border-top: 1px solid var(--line); padding: 1rem 0; color: var(--muted); font-size: .88rem; }
+@media (max-width: 767.98px) { .footer-bottom { padding-bottom: 5.5rem; } }   /* chừa chỗ cho nút chat nổi */
