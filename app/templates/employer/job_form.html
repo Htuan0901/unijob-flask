@@ -24,7 +24,7 @@
       <div class="row"><div class="col-md-6">{{ field(form.working_hours) }}</div><div class="col-md-3">{{ field(form.slots) }}</div><div class="col-md-3">{{ field(form.deadline) }}</div></div>
       {{ field(form.skills) }}{{ field(form.description) }}{{ field(form.requirements) }}{{ field(form.benefits) }}{{ field(form.urgent) }}
       <button class="btn btn-primary">Lưu tin</button>
-      <a class="btn btn-link" href="{{ url_for('employer.dashboard') }}">Hủy</a>
+      <a class="btn btn-ghost" href="{{ url_for('employer.dashboard') }}"><i class="bi bi-x-lg"></i> Hủy</a>
     </form>
   </div>
 </div>

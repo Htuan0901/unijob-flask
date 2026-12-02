@@ -373,3 +373,35 @@ a.cite:hover { background: var(--info); color: #fff; }
 .job-item:hover { border-color: var(--sky); border-left-color: var(--shift); background: var(--sky-soft); color: var(--ink); }
 .job-item:hover > i { transform: translateX(3px); color: var(--info); }
 .chat-suggest { scrollbar-width: none; } .chat-suggest::-webkit-scrollbar { display: none; }
+
+/* Liên kết & nút phụ: bỏ gạch chân mặc định, hiệu ứng hover mượt, thống nhất toàn trang */
+a { text-decoration: none; transition: color .15s ease; }
+main p a:not(.btn), main li a:not(.btn), main td a:not(.btn), main .small a:not(.btn) {
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  transition: color .15s ease, text-decoration-color .15s ease; }
+main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, main .small a:not(.btn):hover { text-decoration-color: currentColor; }
+
+.btn { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.btn:not(:disabled):active { transform: translateY(1px); }
+.btn-ghost { --bs-btn-color: var(--info); --bs-btn-bg: var(--info-soft); --bs-btn-border-color: transparent;
+             --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--info); --bs-btn-hover-border-color: var(--info);
+             --bs-btn-active-color: #fff; --bs-btn-active-bg: #2550b4; --bs-btn-active-border-color: #2550b4;
+             display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; }
+.btn-ghost.btn-sm { padding: .3rem .85rem; }
+.btn-ghost:hover { box-shadow: 0 4px 12px rgba(47,95,208,.25); }
+.btn-ghost i { transition: transform .2s ease; }
+.btn-ghost:hover .bi-arrow-right { transform: translateX(3px); }
+.btn-ghost:hover .bi-arrow-counterclockwise { transform: rotate(-90deg); }
+.chat-sub .btn-ghost { font-size: .8rem; }
+
+.link-soft { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; color: var(--info); }
+.link-soft:hover { color: var(--ink); }
+.link-soft:hover .bi-arrow-right { transform: translateX(3px); }
+.link-soft i { transition: transform .2s ease; }
+
+/* Bộ lọc dạng viên thuốc (trang nhà tuyển dụng) */
+.filter-pills { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.filter-pills a { padding: .3rem .85rem; border-radius: 999px; border: 1px solid var(--line-2); background: #fff;
+                  color: var(--ink-2); font-size: .875rem; font-weight: 600; transition: all .15s ease; }
+.filter-pills a:hover { border-color: var(--info); color: var(--info); }
+.filter-pills a.active { background: var(--ink); border-color: var(--ink); color: #fff; }

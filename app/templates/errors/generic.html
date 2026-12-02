@@ -1,2 +1,2 @@
 {% extends 'base.html' %}{% block title %}Lỗi{% endblock %}
-{% block content %}<div class="container text-center py-5"><h1 class="display-5">Đã có lỗi xảy ra</h1><p>{{ error.description if error.description is defined else 'Vui lòng thử lại sau.' }}</p><a href="{{ url_for('main.index') }}">Về trang chủ</a></div>{% endblock %}
+{% block content %}<div class="container text-center py-5"><h1 class="display-5">Đã có lỗi xảy ra</h1><p>{{ error.description if error.description is defined else 'Vui lòng thử lại sau.' }}</p><a class="btn btn-accent" href="{{ url_for('main.index') }}"><i class="bi bi-house-door"></i> Về trang chủ</a> <a class="btn btn-ghost ms-1" href="{{ url_for('main.jobs') }}"><i class="bi bi-search"></i> Tìm việc</a></div>{% endblock %}

@@ -61,7 +61,7 @@
       {% for e in form.question.errors %}<div class="small text-danger mt-1">{{ e }}</div>{% endfor %}
       <div class="d-flex justify-content-between small mt-2 chat-sub">
         <span>Câu trả lời dựa trên dữ liệu UniJob, có thể chưa đầy đủ.</span>
-        {% if history %}<a href="{{ url_for('ai.assistant', reset=1) }}"><i class="bi bi-trash3"></i> Xóa lịch sử</a>{% endif %}
+        {% if history %}<a class="btn btn-ghost btn-sm py-0" href="{{ url_for('ai.assistant', reset=1) }}"><i class="bi bi-trash3"></i> Xóa lịch sử</a>{% endif %}
       </div>
     </form>
   </div>

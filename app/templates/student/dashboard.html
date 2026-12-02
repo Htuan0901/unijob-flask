@@ -19,7 +19,7 @@
     {% endfor %}
   </div>
   <div class="card shadow-sm mb-4"><div class="card-body">
-    <h5>Hồ sơ đã nộp {% if status %}<a class="small" href="{{ url_for('student.dashboard') }}">(xem tất cả)</a>{% endif %}</h5>
+    <h5>Hồ sơ đã nộp {% if status %}<a class="btn btn-ghost btn-sm ms-2" href="{{ url_for('student.dashboard') }}"><i class="bi bi-x-circle"></i> Bỏ lọc, xem tất cả</a>{% endif %}</h5>
     <div class="table-responsive"><table class="table align-middle">
       <thead><tr><th>Việc</th><th>Nhà tuyển dụng</th><th>Phù hợp</th><th>Trạng thái</th><th>Ngày nộp</th><th></th></tr></thead>
       <tbody>
@@ -31,7 +31,7 @@
             <td>{% if a.status in ('PENDING', 'ACCEPTED') %}
               <form method="post" action="{{ url_for('student.withdraw', app_id=a.id) }}" onsubmit="return confirm('Rút hồ sơ này?')">
                 {{ empty_form.hidden_tag() }}<button class="btn btn-sm btn-outline-danger">Rút</button></form>{% endif %}</td></tr>
-      {% else %}<tr><td colspan="6" class="text-muted">Chưa có hồ sơ. <a href="{{ url_for('main.jobs') }}">Tìm việc ngay</a></td></tr>{% endfor %}
+      {% else %}<tr><td colspan="6" class="text-muted">Chưa có hồ sơ. <a class="btn btn-accent btn-sm ms-2" href="{{ url_for('main.jobs') }}"><i class="bi bi-search"></i> Tìm việc ngay</a></td></tr>{% endfor %}
       </tbody></table></div>
   </div></div>
   <h5><i class="bi bi-stars text-warning"></i> Gợi ý việc làm theo hồ sơ</h5>
