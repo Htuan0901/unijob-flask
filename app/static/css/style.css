@@ -455,20 +455,20 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
   background: linear-gradient(135deg, #5b8def, #2f5fd0); color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
 .user-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Menu người dùng: đầu menu có ảnh đại diện + email, các mục có icon tròn nền nhạt */
-.user-avatar.lg { width: 56px; height: 56px; flex-basis: 56px; font-size: 1.15rem; }
-.brand-bar .user-menu { width: 330px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 50px rgba(27,42,74,.22); margin-top: .35rem; }
-.user-menu-head { display: flex; gap: .9rem; align-items: center; padding: 1.1rem 1.2rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.user-avatar.lg { width: 50px; height: 50px; flex-basis: 50px; font-size: 1.15rem; }
+.brand-bar .user-menu { max-height: calc(100vh - 90px); overflow-y: auto; width: 320px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 50px rgba(27,42,74,.22); margin-top: .35rem; }
+.user-menu-head { display: flex; gap: .9rem; align-items: center; padding: .9rem 1.1rem; background: var(--paper); border-bottom: 1px solid var(--line); }
 .user-menu-head .min-w-0 { min-width: 0; }
 .user-menu-head b, .user-menu-head small, .user-menu-head a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-menu-head b { font-size: 1.05rem; } .user-menu-head small { color: var(--muted); }
 .user-menu-head a { color: var(--info); font-weight: 600; font-size: .92rem; margin-top: .1rem; }
 .user-menu-head a:hover { color: var(--ink); }
-.user-menu-list { padding: .45rem; border-bottom: 1px solid var(--line); }
-.brand-bar .user-menu .dropdown-item { display: flex; align-items: center; gap: .8rem; padding: .5rem .7rem; border-radius: 10px; font-size: 1rem; color: var(--ink); }
+.user-menu-list { padding: .35rem; border-bottom: 1px solid var(--line); }
+.brand-bar .user-menu .dropdown-item { display: flex; align-items: center; gap: .75rem; padding: .38rem .7rem; border-radius: 10px; font-size: 1rem; color: var(--ink); }
 .brand-bar .user-menu .dropdown-item:hover { background: var(--info-soft); }
-.user-menu .ic { flex: 0 0 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--info-soft); color: var(--info); font-size: 1rem; }
+.user-menu .ic { flex: 0 0 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--info-soft); color: var(--info); font-size: 1rem; }
 .user-menu .dropdown-item:hover .ic { background: var(--info); color: #fff; }
-.user-menu-logout { display: flex; align-items: center; gap: .5rem; padding: .8rem 1.2rem; color: var(--muted); font-weight: 600; }
+.user-menu-logout { display: flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; color: var(--muted); font-weight: 600; }
 .user-menu-logout:hover { color: var(--signal); background: var(--signal-soft); }
 @media (max-width: 991.98px) { .brand-bar .user-menu { width: auto; } }
 .mega-menu { padding: 1rem; border: 0; border-radius: 16px; box-shadow: 0 18px 50px rgba(27,42,74,.22); }

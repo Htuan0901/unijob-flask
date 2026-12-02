@@ -108,9 +108,9 @@
             <span class="user-name">{{ current_user.full_name }}</span></a>
           {% if current_user.is_student %}
             {% set _home = ('student.dashboard', 'Bảng điều khiển') %}
+            {# Bỏ các mục đã có sẵn trên thanh điều hướng (Tạo CV, trái tim Việc đã lưu, chuông Thông báo) cho menu gọn #}
             {% set _items = [('student.profile', 'bi-person-vcard', 'Hồ sơ của tôi'), ('student.cv', 'bi-file-earmark-person', 'CV của tôi'),
-                             ('resume.index', 'bi-magic', 'Tạo CV từ mẫu'), ('student.alerts', 'bi-megaphone', 'Thông báo việc làm'),
-                             ('student.dashboard', 'bi-send', 'Việc đã ứng tuyển'), ('student.saved', 'bi-heart', 'Việc đã lưu')] %}
+                             ('student.alerts', 'bi-megaphone', 'Thông báo việc làm'), ('student.dashboard', 'bi-send', 'Việc đã ứng tuyển')] %}
           {% elif current_user.is_employer %}
             {% set _home = ('employer.dashboard', 'Trang nhà tuyển dụng') %}
             {% set _items = [('employer.dashboard', 'bi-briefcase', 'Tin tuyển dụng của tôi'), ('employer.new_job', 'bi-plus-circle', 'Đăng tin mới'),
@@ -133,10 +133,7 @@
               {% for ep, icon, label in _items %}
                 <a class="dropdown-item" href="{{ url_for(ep) }}"><span class="ic"><i class="bi {{ icon }}"></i></span>{{ label }}</a>
               {% endfor %}
-            </div>
-            <div class="user-menu-list">
-              <a class="dropdown-item" href="{{ url_for('main.notifications') }}"><span class="ic"><i class="bi bi-bell"></i></span>Thông báo{% if unread_count %} <span class="badge rounded-pill bg-danger ms-auto">{{ unread_count }}</span>{% endif %}</a>
-              <a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><span class="ic"><i class="bi bi-gear"></i></span>Cài đặt và đổi mật khẩu</a>
+              <a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><span class="ic"><i class="bi bi-gear"></i></span>Đổi mật khẩu</a>
             </div>
             <a class="user-menu-logout" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a>
           </div>
