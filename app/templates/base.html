@@ -202,7 +202,7 @@
   <div class="brand-stripe" aria-hidden="true"></div>
   <div class="container footer-main">
     <div class="row g-4">
-      <div class="col-lg-4">
+      <div class="col-lg-6">
         <a class="footer-brand" href="{{ url_for('main.index') }}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> UniJob</a>
         <p class="footer-desc">Nền tảng việc làm thêm, thực tập dành cho sinh viên: tìm việc theo lịch học, tạo CV từ mẫu,
           ứng tuyển và nhận đánh giá hai chiều với nhà tuyển dụng.</p>
@@ -211,7 +211,7 @@
           <span><i class="bi bi-stars"></i> Trợ lý AI gợi ý việc</span>
         </div>
       </div>
-      <div class="col-6 col-md-3 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2">
         <h6>Dành cho sinh viên</h6>
         <a href="{{ url_for('main.jobs') }}">Tìm việc làm</a>
         <a href="{{ url_for('resume.index') }}">Tạo CV</a>
@@ -219,28 +219,20 @@
         <a href="{{ url_for('student.alerts') }}">Thông báo việc làm</a>
         <a href="{{ url_for('ai.assistant') }}">Trợ lý AI</a>
       </div>
-      <div class="col-6 col-md-3 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2">
         <h6>Nhà tuyển dụng</h6>
         <a href="{{ url_for('employer.new_job') }}">Đăng tin tuyển dụng</a>
         <a href="{{ url_for('employer.candidates') }}">Tìm ứng viên</a>
         <a href="{{ url_for('main.companies') }}">Danh bạ công ty</a>
         <a href="{{ url_for('auth.register') }}">Tạo tài khoản</a>
       </div>
-      <div class="col-6 col-md-3 col-lg-2">
+      <div class="col-6 col-md-4 col-lg-2">
         <h6>Công cụ &amp; Cẩm nang</h6>
         <a href="{{ url_for('tools.gross_net') }}">Tính lương Gross/Net</a>
         <a href="{{ url_for('tools.pit') }}">Tính thuế TNCN</a>
         <a href="{{ url_for('main.salary') }}">Tra cứu lương</a>
         <a href="{{ url_for('handbook.index') }}">Cẩm nang</a>
         <a href="{{ url_for('main.news_page') }}">Tin tức</a>
-      </div>
-      <div class="col-6 col-md-3 col-lg-2">
-        <h6>Liên hệ</h6>
-        <p class="footer-contact"><i class="bi bi-mortarboard"></i> Đồ án môn Lập trình Python nâng cao</p>
-        <p class="footer-contact"><i class="bi bi-person"></i> <a class="d-inline" href="mailto:quynh.2374802010426@vanlanguni.vn">quynh.2374802010426@vanlanguni.vn</a></p>
-        <p class="footer-contact"><i class="bi bi-person"></i> <a class="d-inline" href="mailto:tuan.2374802010542@vanlanguni.vn">tuan.2374802010542@vanlanguni.vn</a></p>
-        <p class="footer-contact"><i class="bi bi-envelope"></i> <a class="d-inline" href="mailto:lienhe@unijob.vn">lienhe@unijob.vn</a></p>
-        <p class="footer-contact"><i class="bi bi-geo-alt"></i> TP. Hồ Chí Minh</p>
       </div>
     </div>
   </div>
