@@ -188,7 +188,8 @@
   {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}<div class="container mt-3">
       {% for cat, msg in messages %}
-        <div class="alert alert-{{ 'info' if cat == 'message' else cat }} alert-dismissible fade show" role="alert">
+        {# Thông báo thành công/thông tin tự ẩn sau vài giây; lỗi/cảnh báo giữ lại để người dùng đọc #}
+        <div class="alert alert-{{ 'info' if cat == 'message' else cat }} alert-dismissible fade show{% if cat in ('success', 'info', 'message') %} flash-auto{% endif %}" role="alert">
           {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
       {% endfor %}
@@ -210,6 +211,12 @@
 {% if request.endpoint != 'ai.assistant' %}{% include 'ai/_widget.html' %}{% endif %}
 {{ bootstrap.load_js() }}
 <script src="{{ url_for('static', filename='js/nav-hover.js') }}"></script>
+<script>
+  // Tự đóng thông báo flash thành công/thông tin sau 4 giây (mờ dần nhờ lớp .fade của Bootstrap)
+  document.querySelectorAll('.alert.flash-auto').forEach(function (el, i) {
+    setTimeout(function () { if (document.body.contains(el)) bootstrap.Alert.getOrCreateInstance(el).close(); }, 4000 + i * 400);
+  });
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
