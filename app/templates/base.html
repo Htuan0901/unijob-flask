@@ -90,8 +90,15 @@
         {% if current_user.is_employer %}
           <li class="nav-item d-flex align-items-center"><a class="btn btn-warning nav-cta rounded-pill me-2" href="{{ url_for('employer.new_job') }}"><i class="bi bi-plus-lg"></i> Đăng tin</a></li>
         {% endif %}
+        {% if current_user.is_student %}{% set sp = saved_panel() %}
         <li class="nav-item">
-          <a class="nav-link position-relative" href="{{ url_for('main.notifications') }}" title="Thông báo"><i class="bi bi-bell"></i>
+          <button class="nav-link nav-icon-btn position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#saved-panel"
+                  aria-controls="saved-panel" title="Việc đã lưu" aria-label="Việc đã lưu"><i class="bi bi-heart"></i>
+            {% if sp.total %}<span class="badge rounded-pill bg-danger">{{ sp.total }}</span>{% endif %}</button>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link nav-icon-btn position-relative" href="{{ url_for('main.notifications') }}" title="Thông báo"><i class="bi bi-bell"></i>
             {% if unread_count %}<span class="badge rounded-pill bg-danger">{{ unread_count }}</span>{% endif %}</a>
         </li>
         <li class="nav-item dropdown">
@@ -142,6 +149,37 @@
     </div>
   </div>
 </nav>
+
+{% if current_user.is_authenticated and current_user.is_student %}
+{# Bảng trượt bên phải: các việc đã lưu gần nhất #}
+<div class="offcanvas offcanvas-end saved-panel" tabindex="-1" id="saved-panel" aria-labelledby="saved-panel-title">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="saved-panel-title">Việc đã lưu{% if sp.total %} <span class="text-muted fw-normal">({{ sp.total }})</span>{% endif %}</h5>
+    <a class="btn btn-ghost btn-sm ms-auto" href="{{ url_for('student.saved') }}">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+    <button type="button" class="btn-close ms-2" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+  </div>
+  <div class="offcanvas-body">
+    {% for j in sp.jobs %}
+      <div class="saved-item">
+        <a class="saved-link" href="{{ url_for('main.job_detail', job_id=j.id) }}">
+          <b>{{ j.title }}</b>
+          <span class="text-muted">{{ j.employer.display_name }}</span>
+          <span class="saved-meta"><strong class="salary">{{ j.salary_label }}</strong> · <i class="bi bi-geo-alt"></i> {{ j.city }}</span>
+        </a>
+        <form method="post" action="{{ url_for('main.toggle_save', job_id=j.id) }}">{{ empty_form.csrf_token }}
+          <button class="saved-unsave" title="Bỏ lưu" aria-label="Bỏ lưu"><i class="bi bi-heart-fill"></i></button></form>
+      </div>
+    {% else %}
+      <div class="saved-empty">
+        <i class="bi bi-heart"></i>
+        <p>Bạn chưa lưu việc nào</p>
+        <small class="text-muted d-block mb-3">Bấm "Lưu tin" ở trang chi tiết việc làm để xem lại nhanh tại đây.</small>
+        <a class="btn btn-ghost" href="{{ url_for('main.jobs') }}">Tìm việc làm <i class="bi bi-arrow-right"></i></a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
 
 {% if current_user.is_authenticated and not current_user.confirmed %}
 <div class="alert alert-warning rounded-0 mb-0 py-2 small text-center">

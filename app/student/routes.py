@@ -15,6 +15,18 @@ from ..services.workflow import WorkflowError, add_review, pending_reviews, with
 from ..utils.text import join_skills, split_skills
 
 
+@student.app_context_processor
+def inject_saved_panel():
+    """Bảng trượt "Việc đã lưu" trên thanh điều hướng: hàm chỉ chạy khi template gọi (sinh viên đã đăng nhập)."""
+    def saved_panel(limit=6):
+        base = sa.select(JobPost).join(saved_jobs, saved_jobs.c.job_id == JobPost.id) \
+            .where(saved_jobs.c.user_id == current_user.id)
+        total = db.session.scalar(sa.select(sa.func.count()).select_from(base.subquery()))
+        jobs = db.session.scalars(base.order_by(saved_jobs.c.created_at.desc()).limit(limit)).all()
+        return {'total': total, 'jobs': jobs}
+    return {'saved_panel': saved_panel}
+
+
 @student.route('/')
 @student_required
 def dashboard():

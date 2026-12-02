@@ -101,3 +101,17 @@ def test_all_templates_build_pdf(app):
     for key in cv_builder.TEMPLATES:
         for color in cv_builder.COLORS:
             assert cv_builder.build_pdf(cv_builder.sample_data(), key, color).startswith(b'%PDF-')
+
+
+def test_saved_jobs_panel(client, people):
+    from tests.conftest import make_job
+    login(client, 'sv@test.vn')
+    html = client.get('/').get_data(as_text=True)
+    assert 'id="saved-panel"' in html and 'Bạn chưa lưu việc nào' in html
+    job = make_job(people['emp'], title='Phục vụ ca tối Quận 7')
+    client.post(f'/jobs/{job.id}/save')
+    html = client.get('/').get_data(as_text=True)
+    assert 'Phục vụ ca tối Quận 7' in html and 'Bạn chưa lưu việc nào' not in html
+    client.get('/auth/logout')
+    login(client, 'ntd@test.vn')
+    assert 'id="saved-panel"' not in client.get('/').get_data(as_text=True)   # chỉ sinh viên mới có

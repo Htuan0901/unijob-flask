@@ -428,6 +428,25 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .brand-bar .dropdown-menu:not(.mega-menu):not(.user-menu) .dropdown-item { padding: .5rem .9rem; border-radius: 8px; }
 .brand-bar .dropdown-toggle::after { vertical-align: .15em; margin-left: .35em; transition: transform .2s ease; }
 .brand-bar .show > .dropdown-toggle::after { transform: rotate(180deg); }
+/* Nút biểu tượng (trái tim, chuông) + bảng trượt Việc đã lưu */
+.brand-bar .nav-icon-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0 !important; border: 0; background: transparent;
+  border-radius: 12px !important; font-size: 1.3rem; margin: 0 .1rem; }
+.brand-bar .nav-icon-btn .badge { position: absolute; top: 2px; right: 0; font-size: .65rem; padding: .25em .45em; }
+.saved-panel { background: #fff !important; width: 420px !important; border-left: 0 !important; box-shadow: -12px 0 40px rgba(27,42,74,.18); }
+.saved-panel .offcanvas-header { border-bottom: 1px solid var(--line); padding: 1rem 1.25rem; }
+.saved-panel .offcanvas-title { font-weight: 700; }
+.saved-item { display: flex; gap: .5rem; align-items: flex-start; padding: .85rem .9rem; border: 1px solid var(--line); border-radius: 12px;
+  margin-bottom: .65rem; transition: all .15s ease; border-left: 4px solid var(--sky); }
+.saved-item:hover { border-color: var(--info); background: var(--info-soft); }
+.saved-link { flex: 1; min-width: 0; color: var(--ink); display: flex; flex-direction: column; gap: .1rem; }
+.saved-link b { line-height: 1.35; } .saved-link:hover { color: var(--ink); }
+.saved-meta { font-size: .88rem; color: var(--muted); }
+.saved-unsave { border: 0; background: transparent; color: var(--signal); font-size: 1.15rem; padding: .1rem .3rem; border-radius: 8px; }
+.saved-unsave:hover { background: var(--signal-soft); }
+.saved-empty { text-align: center; padding: 3rem 1rem; }
+.saved-empty > i { font-size: 3.5rem; color: var(--line-2); display: block; margin-bottom: .5rem; }
+.saved-empty p { font-weight: 700; font-size: 1.1rem; margin-bottom: .25rem; }
+
 /* Nút người dùng dạng viên thuốc có viền + ảnh đại diện tròn (chữ cái đầu) */
 .brand-bar .user-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .9rem .3rem .3rem !important;
   border: 1px solid rgba(255,255,255,.28); border-radius: 999px !important; color: #fff; margin-left: .4rem; }
