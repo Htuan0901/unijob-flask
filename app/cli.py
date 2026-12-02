@@ -16,6 +16,8 @@ def register(app):
             db.drop_all()
         db.create_all()
         click.echo(seed_all())
+        from .seed_companies import seed_extra_companies
+        click.echo(seed_extra_companies())   # chạy lại an toàn: chỉ thêm công ty chưa có
 
     @app.cli.command('test')
     @click.argument('test_names', nargs=-1)
