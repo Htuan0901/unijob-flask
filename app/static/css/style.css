@@ -636,3 +636,4 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main td a:not(.btn):hover, 
 .footer-contact i { color: var(--info); }
 .footer-bottom { border-top: 1px solid var(--line); padding: 1rem 0; color: var(--muted); font-size: .88rem; }
 @media (max-width: 767.98px) { .footer-bottom { padding-bottom: 5.5rem; } }   /* chừa chỗ cho nút chat nổi */
+.footer-contact a { word-break: break-all; }
